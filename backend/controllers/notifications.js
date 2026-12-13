@@ -151,7 +151,7 @@ exports.notifyTournament = async (userId, tournamentId, title, message, opts = {
     eventType: opts.eventType || 'TOURNAMENT_UPDATE',
     title: title || 'Përditësim i turneut',
     message: message || '',
-    link: Number.isFinite(tid) && tid > 0 ? `/tournaments?tournamentId=${tid}` : '/tournaments',
+    link: opts.link || (Number.isFinite(tid) && tid > 0 ? `/tournaments?tournamentId=${tid}` : '/tournaments'),
     entityType: 'tournament',
     entityId: tid || tournamentId,
     idempotencyKey: opts.idempotencyKey || null,
