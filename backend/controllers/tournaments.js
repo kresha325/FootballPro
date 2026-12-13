@@ -294,18 +294,23 @@ exports.createTournament = async (req, res) => {
 };
 
 
-async function notifyCompetitionUpdate(tournamentId, title, event) {
-  try {
-    const tournament = await Tournament.findByPk(tournamentId);
-    if (!tournament) return;
-    const participants = await TournamentParticipant.findAll({ where: { tournamentId, status: 'accepted' }, attributes: ['userId'] });
+async function collectCompetitionRecipients(tournament, transaction) {
+    const tournamentId = tournament.id;
+    const participants = await TournamentParticipant.findAll({ where: { tournamentId, status: 'accepted' }, attributes: ['userId'], transaction });
     const ids = new Set(participants.map(row => Number(row.userId)));
+    const sideIds = [...ids];
+    if (sideIds.length) {
+      const TournamentSquadMember = require('../models/TournamentSquadMember');
+      const squad = await TournamentSquadMember.findAll({ where: { tournamentId, clubUserId: { [Op.in]: sideIds } }, attributes: ['athleteUserId'], transaction,
+        include: [{ model: User, as: 'athlete', required: true, attributes: [], where: { role: 'athlete', bannedAt: null, deletedAt: null } }] });
+      for (const row of squad) ids.add(Number(row.athleteUserId));
+    }
     const category = String(tournament.category || '').toLowerCase();
     const teamType = /^u(9|11|13|15|17|19|21|23)$/.test(category) ? category : category === 'senior' ? 'first_team' : null;
     if (teamType && ids.size) {
       const ClubStaff = require('../models/ClubStaff');
       const assignments = await ClubStaff.findAll({
-        where: { clubId: { [Op.in]: [...ids] }, status: 'active', leftAt: null, teamType },
+        where: { clubId: { [Op.in]: sideIds }, status: 'active', leftAt: null, teamType }, transaction,
         include: [{ model: User, as: 'staff', required: true, attributes: ['id'], where: { role: 'coach', bannedAt: null, deletedAt: null } }],
       });
       for (const row of assignments) {
@@ -317,6 +322,15 @@ async function notifyCompetitionUpdate(tournamentId, title, event) {
         ids.add(Number(row.staffId));
       }
     }
+    return [...ids].filter(id => Number.isInteger(id) && id > 0);
+}
+exports.collectCompetitionRecipients = collectCompetitionRecipients;
+
+async function notifyCompetitionUpdate(tournamentId, title, event, snapshot = null) {
+  try {
+    const tournament = snapshot?.tournament || await Tournament.findByPk(tournamentId);
+    if (!tournament) return;
+    const ids = snapshot?.recipients || await collectCompetitionRecipients(tournament);
     for (const id of ids) {
       try {
         await notifyTournament(id, tournament.id, title, tournament.name, {
@@ -326,6 +340,7 @@ async function notifyCompetitionUpdate(tournamentId, title, event) {
     }
   } catch (err) { console.warn('Competition notification:', err?.message || err); }
 }
+exports.notifyCompetitionUpdate = notifyCompetitionUpdate;
 
 exports.updateTournament = async (req, res) => {
   try {
