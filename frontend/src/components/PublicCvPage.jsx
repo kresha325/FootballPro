@@ -32,7 +32,7 @@ function StatPill({ label, value }) {
   return (
     <div className="rounded-2xl bg-white/10 px-4 py-3 text-center backdrop-blur-sm ring-1 ring-white/15">
       <div className="text-2xl font-bold tracking-tight text-white">{value}</div>
-      <div className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--xt-color-gold-bright)]">
+      <div className="mt-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f5cf79]">
         {label}
       </div>
     </div>
@@ -93,7 +93,7 @@ function PublicCvPage() {
 
   if (loading) {
     return (
-      <div className="min-h-[70vh] space-y-4 bg-[var(--xt-color-canvas)] px-4 py-12" aria-label={t('Po ngarkohet CV-ja')}>
+      <div className="min-h-[70vh] space-y-4 bg-[#0f172a] px-4 py-12" aria-label={t('Po ngarkohet CV-ja')}>
         <div className="mx-auto max-w-4xl space-y-4"><div className="xt-skeleton h-12 w-48" /><div className="xt-skeleton h-72 rounded-2xl" /><div className="xt-skeleton h-48 rounded-2xl" /></div>
       </div>
     );
@@ -101,9 +101,9 @@ function PublicCvPage() {
 
   if (error || !profile) {
     return (
-      <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[var(--xt-color-canvas)] px-4 text-center">
+      <div className="flex min-h-[70vh] flex-col items-center justify-center bg-[#0f172a] px-4 text-center">
         <p className="text-lg text-slate-300">{error || t('Profili nuk u gjet')}</p>
-        <Link to="/" className="mt-6 text-[var(--xt-color-gold-bright)] hover:underline">
+        <Link to="/" className="mt-6 text-[#f5cf79] hover:underline">
           {t('Kthehu te')} {APP_BRAND_NAME}
         </Link>
       </div>
@@ -115,6 +115,7 @@ function PublicCvPage() {
   const founding = profile.foundingYear || getFoundingYear(profile);
   const gallery = Array.isArray(profile.galleryPreview) ? profile.galleryPreview : [];
   const role = String(profile.role || '').toLowerCase();
+  const rosterLabels = [...new Set((profile.rosterAssignments || []).filter(a => Number(a.clubId) === Number(profile.clubId)).map(a => a.label).filter(Boolean))];
 
   const heroStats = role === 'athlete' ? [] : [
     { label: 'Ndjekës', value: profile.followers ?? 0 },
@@ -163,7 +164,7 @@ function PublicCvPage() {
       : `https://xtalenti.com${profilePath}`;
 
   return (
-    <div className="min-h-screen bg-[var(--xt-color-canvas)] text-[var(--xt-color-text)]">
+    <div className="min-h-screen bg-[#0f172a] text-slate-100">
       <div
         className="pointer-events-none fixed inset-0 opacity-40"
         style={{
@@ -172,15 +173,15 @@ function PublicCvPage() {
         }}
       />
 
-      <header className="relative z-10 border-b border-[var(--xt-color-border)] bg-slate-950/70 backdrop-blur-md">
+      <header className="relative z-10 border-b border-slate-700 bg-slate-950/70 backdrop-blur-md">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3">
           <Link to="/" className="inline-flex items-center gap-2 font-semibold tracking-wide text-white">
             <img src={APP_LOGO_SRC} alt="" className="h-8 w-8 object-contain" />
             <span className="text-sm sm:text-base">
-              <span className="text-[var(--xt-color-gold-bright)]">X</span> {APP_BRAND_WORDMARK}
+              <span className="text-[#f5cf79]">X</span> {APP_BRAND_WORDMARK}
             </span>
           </Link>
-          <span className="rounded-full border border-[var(--xt-color-gold)]/40 bg-[var(--xt-color-gold)]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--xt-color-gold-bright)]">
+          <span className="rounded-full border border-[var(--xt-color-gold)]/40 bg-[#d9a441]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#f5cf79]">
             {t('CV dixhitale')}
           </span>
         </div>
@@ -188,7 +189,7 @@ function PublicCvPage() {
 
       <main className="relative z-10 mx-auto max-w-4xl px-4 pb-16 pt-6">
         {/* Hero */}
-        <section className="overflow-hidden rounded-3xl border border-[var(--xt-color-border)] bg-[var(--xt-color-surface)] shadow-2xl shadow-black/40">
+        <section className="overflow-hidden rounded-3xl border border-slate-700 bg-[#1e293b] shadow-2xl shadow-black/40">
           <div className="relative h-48 sm:h-64">
             {profile.coverPhoto ? (
               <img
@@ -197,7 +198,7 @@ function PublicCvPage() {
                 className="h-full w-full object-cover"
               />
             ) : (
-              <div className="h-full w-full bg-gradient-to-br from-[#60491f] via-[var(--xt-color-surface)] to-[var(--xt-color-canvas)]" />
+              <div className="h-full w-full bg-gradient-to-br from-[#60491f] via-[#1e293b] to-[#0f172a]" />
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
           </div>
@@ -214,7 +215,7 @@ function PublicCvPage() {
                   {displayName}
                 </h1>
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-                  <span className="rounded-full bg-[var(--xt-color-gold)]/15 px-3 py-1 text-sm font-semibold text-[var(--xt-color-gold-bright)]">
+                  <span className="rounded-full bg-[#d9a441]/15 px-3 py-1 text-sm font-semibold text-[#f5cf79]">
                     {t(roleLabel(profile.role))}
                   </span>
                   {profile.verificationStatus && (
@@ -245,12 +246,12 @@ function PublicCvPage() {
                   )}
                   {!isOrg && profile.age != null && (
                     <span className="rounded-full bg-white/10 px-3 py-1 text-sm text-slate-200">
-                      {profile.age} {t('vjeç')}{profile.ageGroup ? ` · ${profile.ageGroup}` : ''}
+                      {profile.age} {t('vjeç')}
                     </span>
                   )}
                 </div>
                 <p className="mt-2 text-sm text-slate-400">
-                  {[profile.club, profile.city, profile.country].filter(Boolean).join(' · ')}
+                  {[profile.club, ...rosterLabels, profile.city, profile.country].filter(Boolean).join(' · ')}
                 </p>
               </div>
             </div>
@@ -266,17 +267,17 @@ function PublicCvPage() {
 
         {/* Overview + detail stats */}
         <div className="mt-6 grid gap-6 lg:grid-cols-5">
-          <section className="rounded-3xl border border-[var(--xt-color-border)] bg-[var(--xt-color-surface)] p-6 lg:col-span-3">
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--xt-color-gold-bright)]">{t('Overview')}</h2>
+          <section className="rounded-3xl border border-slate-700 bg-[#1e293b] p-6 lg:col-span-3">
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[#f5cf79]">{t('Overview')}</h2>
             {profile.bio ? (
               <p className="mt-3 whitespace-pre-wrap text-base leading-relaxed text-slate-200">
                 {profile.bio}
               </p>
             ) : (
-              <p className="mt-3 text-sm text-slate-500">{t('Nuk ka bio publike ende.')}</p>
+              <p className="mt-3 text-sm text-slate-400">{t('Nuk ka bio publike ende.')}</p>
             )}
             {Array.isArray(profile.careerHistory) && profile.careerHistory.length > 0 && (
-              <div className="mt-6 border-t border-[var(--xt-color-border)] pt-5">
+              <div className="mt-6 border-t border-slate-700 pt-5">
                 <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">{t('Karriera')}</h3>
                 <ol className="mt-3 space-y-3">
                   {profile.careerHistory.map((entry, index) => {
@@ -296,7 +297,7 @@ function PublicCvPage() {
               </div>
             )}
             {typeof profile.careerHistory === 'string' && profile.careerHistory.trim() && (
-              <div className="mt-6 border-t border-[var(--xt-color-border)] pt-5">
+              <div className="mt-6 border-t border-slate-700 pt-5">
                 <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">{t('Karriera')}</h3>
                 <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-slate-300">
                   {profile.careerHistory}
@@ -305,8 +306,8 @@ function PublicCvPage() {
             )}
           </section>
 
-          <section className="rounded-3xl border border-[var(--xt-color-border)] bg-[var(--xt-color-surface)] p-6 lg:col-span-2">
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--xt-color-gold-bright)]">{t('Stats')}</h2>
+          <section className="rounded-3xl border border-slate-700 bg-[#1e293b] p-6 lg:col-span-2">
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[#f5cf79]">{t('Stats')}</h2>
             {detailStats.length > 0 ? (
               <dl className="mt-4 space-y-3">
                 {detailStats.map((s) => (
@@ -317,20 +318,20 @@ function PublicCvPage() {
                 ))}
               </dl>
             ) : (
-              <p className="mt-3 text-sm text-slate-500">{t('Nuk ka stats shtesë.')}</p>
+              <p className="mt-3 text-sm text-slate-400">{t('Nuk ka stats shtesë.')}</p>
             )}
           </section>
         </div>
 
         {/* Gallery last 5 */}
-        <section className="mt-6 rounded-3xl border border-[var(--xt-color-border)] bg-[var(--xt-color-surface)] p-6">
+        <section className="mt-6 rounded-3xl border border-slate-700 bg-[#1e293b] p-6">
           <div className="mb-4 flex items-end justify-between gap-3">
             <div>
-              <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--xt-color-gold-bright)]">{t('Galerie')}</h2>
+              <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[#f5cf79]">{t('Galerie')}</h2>
               <p className="mt-1 text-sm text-slate-400">{t('5 mediat e fundit')}</p>
             </div>
             {(profile.galleryCount || 0) > 5 && (
-              <span className="text-xs text-slate-500">+{(profile.galleryCount || 0) - 5} {t('më shumë në profil')}</span>
+              <span className="text-xs text-slate-400">+{(profile.galleryCount || 0) - 5} {t('më shumë në profil')}</span>
             )}
           </div>
           {gallery.length > 0 ? (
@@ -372,7 +373,7 @@ function PublicCvPage() {
                         className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                       />
                     ) : (
-                      <div className="flex h-full items-center justify-center text-slate-500">—</div>
+                      <div className="flex h-full items-center justify-center text-slate-400">—</div>
                     )}
                     {isVideo && (
                       <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
@@ -391,7 +392,7 @@ function PublicCvPage() {
               })}
             </div>
           ) : (
-            <p className="text-sm text-slate-500">{t('Nuk ka foto publike në galeri.')}</p>
+            <p className="text-sm text-slate-400">{t('Nuk ka foto publike në galeri.')}</p>
           )}
         </section>
 
@@ -400,8 +401,8 @@ function PublicCvPage() {
         (Array.isArray(profile.matches) && profile.matches.length > 0) ? (
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             {Array.isArray(profile.achievements) && profile.achievements.length > 0 && (
-              <section className="rounded-3xl border border-[var(--xt-color-border)] bg-[var(--xt-color-surface)] p-6">
-                <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--xt-color-gold-bright)]">{t('Arritje')}</h2>
+              <section className="rounded-3xl border border-slate-700 bg-[#1e293b] p-6">
+                <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[#f5cf79]">{t('Arritje')}</h2>
                 <ul className="mt-4 space-y-2">
                   {profile.achievements.slice(0, 6).map((a, i) => (
                     <li key={a.id || i} className="rounded-xl bg-white/5 px-3 py-2 text-sm text-slate-200">
@@ -413,8 +414,8 @@ function PublicCvPage() {
               </section>
             )}
             {Array.isArray(profile.matches) && profile.matches.length > 0 && (
-              <section className="rounded-3xl border border-[var(--xt-color-border)] bg-[var(--xt-color-surface)] p-6">
-                <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--xt-color-gold-bright)]">{t('Ndeshje')}</h2>
+              <section className="rounded-3xl border border-slate-700 bg-[#1e293b] p-6">
+                <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[#f5cf79]">{t('Ndeshje')}</h2>
                 <ul className="mt-4 space-y-2">
                   {profile.matches.slice(0, 6).map((m, i) => (
                     <li key={m.id || i} className="rounded-xl bg-white/5 px-3 py-2 text-sm text-slate-200">
@@ -430,8 +431,8 @@ function PublicCvPage() {
 
         {/* Contact */}
         {profile.contact && Object.keys(profile.contact).length > 0 && (
-          <section className="mt-6 rounded-3xl border border-[var(--xt-color-border)] bg-[var(--xt-color-surface)] p-6">
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--xt-color-gold-bright)]">{t('Kontakt')}</h2>
+          <section className="mt-6 rounded-3xl border border-slate-700 bg-[#1e293b] p-6">
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[#f5cf79]">{t('Kontakt')}</h2>
             <div className="mt-4 flex flex-wrap gap-3 text-sm text-slate-200">
               {profile.contact.phone && (
                 <span className="rounded-full bg-white/5 px-3 py-1.5">📱 {profile.contact.phone}</span>
@@ -444,7 +445,7 @@ function PublicCvPage() {
                   href={profile.contact.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full bg-white/5 px-3 py-1.5 text-[var(--xt-color-gold-bright)] hover:bg-white/10"
+                  className="rounded-full bg-white/5 px-3 py-1.5 text-[#f5cf79] hover:bg-white/10"
                 >
                   🌐 {t('Website')}
                 </a>
@@ -457,28 +458,28 @@ function PublicCvPage() {
         )}
 
         {/* More / follow gate */}
-        <section className="mt-6 overflow-hidden rounded-3xl border border-[var(--xt-color-gold)]/40 bg-gradient-to-br from-[#1d1910] via-[var(--xt-color-surface)] to-[var(--xt-color-canvas)] p-6 sm:p-8">
-          <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--xt-color-gold-bright)]">{t('Për më shumë')}</h2>
+        <section className="mt-6 overflow-hidden rounded-3xl border border-[var(--xt-color-gold)]/40 bg-gradient-to-br from-[#1d1910] via-[#1e293b] to-[#0f172a] p-6 sm:p-8">
+          <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[#f5cf79]">{t('Për më shumë')}</h2>
           <p className="mt-2 max-w-xl text-base text-slate-300">
             {t('Postime, ndjekje, mesazhe dhe profili i plotë janë në')} {APP_BRAND_NAME}.
           </p>
-          <div className="mt-4 rounded-2xl border border-[var(--xt-color-border)] bg-black/30 px-4 py-3">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">{t('Linku i profilit')}</p>
-            <p className="mt-1 break-all font-mono text-sm text-[var(--xt-color-gold-bright)]">{fullProfileUrl}</p>
+          <div className="mt-4 rounded-2xl border border-slate-700 bg-black/30 px-4 py-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">{t('Linku i profilit')}</p>
+            <p className="mt-1 break-all font-mono text-sm text-[#f5cf79]">{fullProfileUrl}</p>
           </div>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             {isOwner ? (
               <Link
                 to={profilePath}
-                className="inline-flex items-center justify-center rounded-full bg-[var(--xt-color-gold)] px-6 py-3 text-sm font-bold text-[var(--xt-color-canvas)] hover:bg-[var(--xt-color-gold-bright)]"
+                className="inline-flex items-center justify-center rounded-full bg-[#d9a441] px-6 py-3 text-sm font-bold text-slate-950 hover:bg-[#f5cf79]"
               >
                 {t('Hap profilin tënd')}
               </Link>
             ) : user ? (
               <Link
                 to={profilePath}
-                className="inline-flex items-center justify-center rounded-full bg-[var(--xt-color-gold)] px-6 py-3 text-sm font-bold text-[var(--xt-color-canvas)] hover:bg-[var(--xt-color-gold-bright)]"
+                className="inline-flex items-center justify-center rounded-full bg-[#d9a441] px-6 py-3 text-sm font-bold text-slate-950 hover:bg-[#f5cf79]"
               >
                 {t('Hap profilin & ndiq')}
               </Link>
@@ -486,7 +487,7 @@ function PublicCvPage() {
               <>
                 <Link
                   to={registerFollowUrl}
-                  className="inline-flex items-center justify-center rounded-full bg-[var(--xt-color-gold)] px-6 py-3 text-sm font-bold text-[var(--xt-color-canvas)] hover:bg-[var(--xt-color-gold-bright)]"
+                  className="inline-flex items-center justify-center rounded-full bg-[#d9a441] px-6 py-3 text-sm font-bold text-slate-950 hover:bg-[#f5cf79]"
                 >
                   {t('Hap llogari për ta ndjekur')}
                 </Link>
@@ -500,15 +501,15 @@ function PublicCvPage() {
             )}
           </div>
           {!user && !isOwner && (
-            <p className="mt-4 text-xs leading-relaxed text-slate-500">
+            <p className="mt-4 text-xs leading-relaxed text-slate-400">
               {t('Pa llogari nuk mund ta ndjekësh këtë profil. Regjistrohu në xtalenti.com për të vazhduar.')}
             </p>
           )}
         </section>
 
         {isOwner && (
-          <section className="mt-6 rounded-3xl border border-[var(--xt-color-border)] bg-[var(--xt-color-surface)] p-6">
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--xt-color-gold-bright)]">{t('Ndaj CV-në')}</h2>
+          <section className="mt-6 rounded-3xl border border-slate-700 bg-[#1e293b] p-6">
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[#f5cf79]">{t('Ndaj CV-në')}</h2>
             <div className="mt-4">
               <ShareChannelsPanel url={shareUrl} text={shareText} />
             </div>
