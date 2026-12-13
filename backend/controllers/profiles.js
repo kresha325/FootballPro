@@ -1717,8 +1717,10 @@ exports.getAllProfiles = async (req, res) => {
 
 
     // Merge user data into each profile dhe standardizo path-in e profilePhoto
-    const { normalizePrivacy, isProfessionalRole } = require('../utils/profilePrivacy');
-    const viewerIsProfessional = isProfessionalRole(req.user?.role);
+    const { normalizePrivacy, applyProfilePrivacy, canView } = require('../utils/profilePrivacy');
+    const viewerId = Number(req.user?.id);
+    const followed = viewerId ? await Follow.findAll({ where: { followerId: viewerId, status: 'accepted' }, attributes: ['followingId'] }) : [];
+    const followedIds = new Set(followed.map(row => Number(row.followingId)));
     let profilesWithUserData = profiles
       .filter(profile => profile && profile.User)
       .filter(profile => !String(profile.User.email || '').includes('@footballpro-smoke.invalid'))
@@ -1726,8 +1728,8 @@ exports.getAllProfiles = async (req, res) => {
       const profileData = profile.toJSON();
       delete profileData.User;
       const privacy = normalizePrivacy(profileData.privacy);
-      const birthDateVisible = privacy.dateOfBirth === 'public' ||
-        (privacy.dateOfBirth === 'followers' && viewerIsProfessional);
+      const viewer = { isOwner: viewerId === Number(profile.userId), isFollower: followedIds.has(Number(profile.userId)) };
+      const birthDateVisible = canView(privacy.dateOfBirth, viewer);
       const obj = {
         ...profileData,
         id: profile.userId,
@@ -1750,7 +1752,7 @@ exports.getAllProfiles = async (req, res) => {
       if (obj.clubLogo) {
         obj.clubLogo = toAbsoluteUploadsUrl(req, obj.clubLogo);
       }
-      return obj;
+      return applyProfilePrivacy(obj, viewer, privacy);
     });
 
     if (role) {
