@@ -2093,6 +2093,96 @@ Object.assign(phraseRows, {
     "Resmî maç yok. İstatistikler yalnızca maçlardan gelir."
   ]
 });
+Object.assign(phraseRows, {
+  "Kthehu": [
+    "Kthehu",
+    "Go back",
+    "Zurück",
+    "Retour",
+    "Indietro",
+    "Volver",
+    "Înapoi",
+    "Natrag",
+    "Geri"
+  ],
+  "Mbyll": [
+    "Mbyll",
+    "Close",
+    "Schließen",
+    "Fermer",
+    "Chiudi",
+    "Cerrar",
+    "Închide",
+    "Zatvori",
+    "Kapat"
+  ],
+  "Anulo": [
+    "Anulo",
+    "Cancel",
+    "Abbrechen",
+    "Annuler",
+    "Annulla",
+    "Cancelar",
+    "Anulează",
+    "Odustani",
+    "İptal"
+  ],
+  "Nuk ka postime.": [
+    "Nuk ka postime.",
+    "No posts.",
+    "Keine Beiträge.",
+    "Aucune publication.",
+    "Nessun post.",
+    "No hay publicaciones.",
+    "Nu există postări.",
+    "Nema objava.",
+    "Gönderi yok."
+  ],
+  "Thirrje hyrëse": [
+    "Thirrje hyrëse",
+    "Incoming call",
+    "Eingehender Anruf",
+    "Appel entrant",
+    "Chiamata in arrivo",
+    "Llamada entrante",
+    "Apel primit",
+    "Dolazni poziv",
+    "Gelen arama"
+  ],
+  "Duke nisur…": [
+    "Duke nisur…",
+    "Starting…",
+    "Wird gestartet…",
+    "Démarrage…",
+    "Avvio…",
+    "Iniciando…",
+    "Se pornește…",
+    "Pokretanje…",
+    "Başlatılıyor…"
+  ],
+  "Hap në YouTube": [
+    "Hap në YouTube",
+    "Open in YouTube",
+    "In YouTube öffnen",
+    "Ouvrir dans YouTube",
+    "Apri in YouTube",
+    "Abrir en YouTube",
+    "Deschide în YouTube",
+    "Otvori na YouTubeu",
+    "YouTube'da aç"
+  ],
+  "Nuk u hap player-i.": [
+    "Nuk u hap player-i.",
+    "Could not open player.",
+    "Player konnte nicht geöffnet werden.",
+    "Impossible d’ouvrir le lecteur.",
+    "Impossibile aprire il lettore.",
+    "No se pudo abrir el reproductor.",
+    "Playerul nu a putut fi deschis.",
+    "Reproduktor se nije otvorio.",
+    "Oynatıcı açılamadı."
+  ]
+});
 const sourcePhraseKeys = Object.fromEntries(Object.keys(phraseRows).map((source) => [source, `phrase:${source}`]));
 const phraseCatalogs = Object.fromEntries(LANGUAGES.map(({ code }, index) => [code,
   Object.fromEntries(Object.entries(phraseRows).map(([source, values]) => [`phrase:${source}`, values[index]])),
