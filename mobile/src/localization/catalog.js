@@ -1957,6 +1957,74 @@ const phraseRows = {
   "Debit": ["Debit", "Debit", "Belastung", "Débit", "Addebito", "Débito", "Debit", "Isplata", "Borç"],
 
 };
+Object.assign(phraseRows, {
+  "Approve": [
+    "Aprovo",
+    "Approve",
+    "Genehmigen",
+    "Approuver",
+    "Approva",
+    "Aprobar",
+    "Aprobă",
+    "Odobri",
+    "Onayla"
+  ],
+  "Reject": [
+    "Refuzo",
+    "Reject",
+    "Ablehnen",
+    "Refuser",
+    "Rifiuta",
+    "Rechazar",
+    "Respinge",
+    "Odbij",
+    "Reddet"
+  ],
+  "Remove": [
+    "Largo",
+    "Remove",
+    "Entfernen",
+    "Retirer",
+    "Rimuovi",
+    "Eliminar",
+    "Elimină",
+    "Ukloni",
+    "Kaldır"
+  ],
+  "Submit Request": [
+    "Dërgo kërkesën",
+    "Submit request",
+    "Anfrage senden",
+    "Envoyer la demande",
+    "Invia richiesta",
+    "Enviar solicitud",
+    "Trimite cererea",
+    "Pošalji zahtjev",
+    "Talep gönder"
+  ],
+  "Shporta është bosh": [
+    "Shporta është bosh",
+    "Your cart is empty",
+    "Dein Warenkorb ist leer",
+    "Votre panier est vide",
+    "Il carrello è vuoto",
+    "Tu carrito está vacío",
+    "Coșul este gol",
+    "Košarica je prazna",
+    "Sepetin boş"
+  ],
+  "Paguaj me XCoin": [
+    "Paguaj me XCoin",
+    "Pay with XCoin",
+    "Mit XCoin bezahlen",
+    "Payer avec XCoin",
+    "Paga con XCoin",
+    "Pagar con XCoin",
+    "Plătește cu XCoin",
+    "Plati s XCoin",
+    "XCoin ile öde"
+  ]
+});
 const sourcePhraseKeys = Object.fromEntries(Object.keys(phraseRows).map((source) => [source, `phrase:${source}`]));
 const phraseCatalogs = Object.fromEntries(LANGUAGES.map(({ code }, index) => [code,
   Object.fromEntries(Object.entries(phraseRows).map(([source, values]) => [`phrase:${source}`, values[index]])),
