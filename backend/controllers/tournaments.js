@@ -1219,8 +1219,16 @@ exports.acceptParticipant = async (req, res) => {
       where: { tournamentId: req.params.id, userId: req.params.userId },
     });
     if (!participant) return res.status(404).json({ msg: 'Participant not found' });
+    const changed = participant.status !== 'accepted';
     participant.status = 'accepted';
     await participant.save();
+    if (changed) {
+      try {
+        await notifyTournament(participant.userId, tournament.id, 'Pjesëmarrja u pranua', tournament.name, {
+          idempotencyKey: `tournament:${tournament.id}:participant:${participant.id}:accepted:${new Date(participant.updatedAt).getTime()}`,
+        });
+      } catch (err) { console.warn('Tournament participation notification:', err?.message || err); }
+    }
     res.json({ msg: 'Participant accepted' });
   } catch (err) {
     res.status(500).json({ msg: 'Server error' });
@@ -1239,8 +1247,16 @@ exports.rejectParticipant = async (req, res) => {
       where: { tournamentId: req.params.id, userId: req.params.userId },
     });
     if (!participant) return res.status(404).json({ msg: 'Participant not found' });
+    const changed = participant.status !== 'rejected';
     participant.status = 'rejected';
     await participant.save();
+    if (changed) {
+      try {
+        await notifyTournament(participant.userId, tournament.id, 'Pjesëmarrja u refuzua', tournament.name, {
+          idempotencyKey: `tournament:${tournament.id}:participant:${participant.id}:rejected:${new Date(participant.updatedAt).getTime()}`,
+        });
+      } catch (err) { console.warn('Tournament participation notification:', err?.message || err); }
+    }
     res.json({ msg: 'Participant rejected' });
   } catch (err) {
     res.status(500).json({ msg: 'Server error' });
