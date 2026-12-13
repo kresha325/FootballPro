@@ -2025,6 +2025,74 @@ Object.assign(phraseRows, {
     "XCoin ile öde"
   ]
 });
+Object.assign(phraseRows, {
+  "Performanca": [
+    "Performanca",
+    "Performance",
+    "Leistung",
+    "Performance",
+    "Prestazioni",
+    "Rendimiento",
+    "Performanță",
+    "Učinak",
+    "Performans"
+  ],
+  "Tregu": [
+    "Tregu",
+    "Marketplace",
+    "Marktplatz",
+    "Marché",
+    "Mercato",
+    "Mercado",
+    "Piață",
+    "Tržnica",
+    "Pazar"
+  ],
+  "Portofoli": [
+    "Portofoli",
+    "Wallet",
+    "Geldbörse",
+    "Portefeuille",
+    "Portafoglio",
+    "Cartera",
+    "Portofel",
+    "Novčanik",
+    "Cüzdan"
+  ],
+  "Gola në kohë": [
+    "Gola në kohë",
+    "Goals over time",
+    "Tore im Zeitverlauf",
+    "Buts au fil du temps",
+    "Gol nel tempo",
+    "Goles a lo largo del tiempo",
+    "Goluri în timp",
+    "Golovi tijekom vremena",
+    "Zamana göre goller"
+  ],
+  "Duhet të paktën dy ndeshje për trendin.": [
+    "Duhet të paktën dy ndeshje për trendin.",
+    "At least two matches are needed for a trend.",
+    "Für einen Trend sind mindestens zwei Spiele nötig.",
+    "Deux matchs au moins sont nécessaires pour une tendance.",
+    "Servono almeno due partite per una tendenza.",
+    "Se necesitan al menos dos partidos para una tendencia.",
+    "Sunt necesare cel puțin două meciuri pentru o tendință.",
+    "Za trend su potrebne barem dvije utakmice.",
+    "Trend için en az iki maç gerekir."
+  ],
+  "Nuk ka ndeshje zyrtare. Statistikat vijnë vetëm nga ndeshjet.": [
+    "Nuk ka ndeshje zyrtare. Statistikat vijnë vetëm nga ndeshjet.",
+    "No official matches. Statistics come only from matches.",
+    "Keine offiziellen Spiele. Statistiken stammen nur aus Spielen.",
+    "Aucun match officiel. Les statistiques proviennent uniquement des matchs.",
+    "Nessuna partita ufficiale. Le statistiche provengono solo dalle partite.",
+    "No hay partidos oficiales. Las estadísticas proceden solo de los partidos.",
+    "Nu există meciuri oficiale. Statisticile provin doar din meciuri.",
+    "Nema službenih utakmica. Statistika dolazi samo iz utakmica.",
+    "Resmî maç yok. İstatistikler yalnızca maçlardan gelir."
+  ]
+});
 const sourcePhraseKeys = Object.fromEntries(Object.keys(phraseRows).map((source) => [source, `phrase:${source}`]));
 const phraseCatalogs = Object.fromEntries(LANGUAGES.map(({ code }, index) => [code,
   Object.fromEntries(Object.entries(phraseRows).map(([source, values]) => [`phrase:${source}`, values[index]])),
