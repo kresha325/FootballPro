@@ -271,6 +271,7 @@ app.use('/api/admin/ops', require('./routes/adminOps'));
 app.get('/api/profiles/cv/:id', require('./middleware/auth').optionalAuth, require('./controllers/profiles').getPublicProfileCv);
 app.get('/api/profiles/showcase', require('./controllers/profiles').getLandingShowcase);
 app.use('/api/profiles', require('./routes/profiles'));
+app.use('/api/academies', require('./routes/academies'));
 app.use('/api/gallery', require('./routes/gallery'));
 app.use('/api/posts', require('./routes/posts'));
 app.use('/api/comments', require('./routes/comments'));
