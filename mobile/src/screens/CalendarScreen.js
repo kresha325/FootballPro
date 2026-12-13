@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from '../theme/nativeComponents';
 import { useNavigation } from '@react-navigation/native';
+import api from '../api/client';
 import { calendarRequest, extractErrorMessage } from '../api/client';
 import { useLocale } from '../context/LocaleContext';
 
@@ -18,6 +19,8 @@ export default function CalendarScreen() {
   const [competitionId, setCompetitionId] = useState('');
   const [season, setSeason] = useState('');
   const [clubId, setClubId] = useState('');
+  const [training,setTraining]=useState([]);
+  const [trainingError,setTrainingError]=useState(false);
   const [matches, setMatches] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -25,6 +28,7 @@ export default function CalendarScreen() {
 
   const load = useCallback(async () => {
     setError('');
+    api.get('/api/academies/me/calendar').then(r=>{setTraining(r.data.trainingSchedule||[]);setTrainingError(false)}).catch(()=>{setTraining([]);setTrainingError(true)});
     try {
       const params = { view };
       if (competitionId) params.competitionId = competitionId;
@@ -52,6 +56,9 @@ export default function CalendarScreen() {
       contentContainerStyle={styles.content}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(); }} />}
     >
+      <Text style={styles.title}>{t('Oraret e stërvitjeve')}</Text>
+      {trainingError&&<Text style={styles.error}>{t('Gabim gjatë ngarkimit.')}</Text>}
+      {training.map((r,i)=><View key={i} style={styles.card}><Text style={styles.teams}>{r.club} · {r.category}{r.subgroup?' – '+r.subgroup:''}</Text><Text style={styles.meta}>{r.days.map(d=>t(['Hënë','Martë','Mërkurë','Enjte','Premte','Shtunë','Diel'][d-1])).join(' · ')} · {r.start}–{r.end}</Text></View>)}
       <Text style={styles.title}>{t('Match calendar')}</Text>
       <View style={styles.row}>
         {VIEWS.map((item) => (
