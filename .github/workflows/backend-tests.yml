@@ -32,12 +32,14 @@ jobs:
           cache-dependency-path: backend/package-lock.json
 
       - name: Install dependencies
+        id: install
         run: npm ci
 
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
 
       - name: Run unit tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm test
         env:
           NODE_ENV: test
