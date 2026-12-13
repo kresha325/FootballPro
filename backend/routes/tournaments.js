@@ -33,6 +33,7 @@ const {
   setTournamentMatchLineup,
   saveTournamentPlayerStats,
   transitionCompetition,
+  collectCompetitionRecipients,
 } = require('../controllers/tournaments');
 const clubEntries = require('../controllers/tournamentClubEntries');
 
@@ -63,15 +64,33 @@ router.delete('/:id', auth, async (req, res) => {
     const Bracket = require('../models/Bracket');
     const { TournamentParticipant } = require('../models/Tournament');
     const { Op } = require('sequelize');
-    const matches = await Match.findAll({ where: { tournamentId: tournament.id }, attributes: ['id'] });
-    const matchIds = matches.map((m) => m.id);
-    await Bracket.destroy({ where: { tournamentId: tournament.id } });
-    if (matchIds.length) {
-      await MatchScorer.destroy({ where: { matchId: { [Op.in]: matchIds } } });
-      await Match.destroy({ where: { tournamentId: tournament.id } });
+    const sequelize = require('../config/database');
+    const snapshot = await sequelize.transaction(async transaction => {
+      const locked = await Tournament.findByPk(tournament.id, { transaction, lock: transaction.LOCK.UPDATE });
+      if (!locked) throw new Error('Tournament no longer exists');
+      const recipients = await collectCompetitionRecipients(locked, transaction);
+      const matches = await Match.findAll({ where: { tournamentId: locked.id }, attributes: ['id'], transaction });
+      const matchIds = matches.map(m => m.id);
+      await Bracket.destroy({ where: { tournamentId: locked.id }, transaction });
+      if (matchIds.length) {
+        await MatchScorer.destroy({ where: { matchId: { [Op.in]: matchIds } }, transaction });
+        await Match.destroy({ where: { tournamentId: locked.id }, transaction });
+      }
+      await require('../models/TournamentSquadMember').destroy({ where: { tournamentId: locked.id }, transaction });
+      await TournamentParticipant.destroy({ where: { tournamentId: locked.id }, transaction });
+      const name = locked.name;
+      await locked.destroy({ transaction });
+      return { recipients, name };
+    });
+    const { notifyTournament } = require('../controllers/notifications');
+    for (const userId of snapshot.recipients) {
+      try {
+        await notifyTournament(userId, tournament.id, 'Turneu u anulua', snapshot.name, {
+          link: '/tournaments',
+          idempotencyKey: ['competition', tournament.id, 'deleted', userId].join(':'),
+        });
+      } catch (err) { console.warn('Tournament cancellation notice:', err?.message || err); }
     }
-    await TournamentParticipant.destroy({ where: { tournamentId: tournament.id } });
-    await tournament.destroy();
     res.json({ success: true });
   } catch (err) {
     console.error('delete tournament:', err);
