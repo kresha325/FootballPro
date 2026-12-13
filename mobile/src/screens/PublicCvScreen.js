@@ -1,3 +1,4 @@
+import { useLocale } from '../context/LocaleContext';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
@@ -69,6 +70,7 @@ function StatPill({ label, value, theme }) {
 }
 
 export default function PublicCvScreen({ route, navigation }) {
+  const { t } = useLocale();
   const { colors, isDark } = useTheme();
   const insets = useSafeAreaInsets();
   const userId = route.params?.userId ?? route.params?.id;
@@ -145,7 +147,7 @@ export default function PublicCvScreen({ route, navigation }) {
               style={{ paddingHorizontal: 10 }}
               accessibilityLabel="Ndaj CV"
             >
-              <Text style={{ color: theme.gold, fontWeight: '800' }}>Ndaj</Text>
+              <Text style={{ color: theme.gold, fontWeight: '800' }}>{t("Ndaj")}</Text>
             </TouchableOpacity>
           )
         : undefined,
@@ -156,7 +158,7 @@ export default function PublicCvScreen({ route, navigation }) {
     return (
       <View style={[styles.center, { backgroundColor: theme.bg }]}>
         <ActivityIndicator color={theme.gold} />
-        <Text style={[styles.muted, { color: theme.muted, marginTop: 12 }]}>Po ngarkohet CV…</Text>
+        <Text style={[styles.muted, { color: theme.muted, marginTop: 12 }]}>{t("Po ngarkohet CV…")}</Text>
       </View>
     );
   }
@@ -166,7 +168,7 @@ export default function PublicCvScreen({ route, navigation }) {
       <View style={[styles.center, { backgroundColor: theme.bg, padding: 24 }]}>
         <Text style={[styles.errorText, { color: theme.text }]}>{error || 'Profili nuk u gjet'}</Text>
         <TouchableOpacity style={styles.retryBtn} onPress={() => load()}>
-          <Text style={styles.retryText}>Provo përsëri</Text>
+          <Text style={styles.retryText}>{t("Provo përsëri")}</Text>
         </TouchableOpacity>
       </View>
     );
@@ -285,15 +287,15 @@ export default function PublicCvScreen({ route, navigation }) {
       </View>
 
       <View style={[styles.section, { backgroundColor: theme.card, borderColor: theme.border }]}>
-        <Text style={[styles.sectionEyebrow, { color: theme.gold }]}>Overview</Text>
+        <Text style={[styles.sectionEyebrow, { color: theme.gold }]}>{t("Overview")}</Text>
         {profile.bio ? (
           <Text style={[styles.body, { color: theme.text }]}>{profile.bio}</Text>
         ) : (
-          <Text style={{ color: theme.muted }}>Nuk ka bio publike ende.</Text>
+          <Text style={{ color: theme.muted }}>{t("Nuk ka bio publike ende.")}</Text>
         )}
         {careerText ? (
           <View style={[styles.careerBox, { borderTopColor: theme.border }]}>
-            <Text style={[styles.sectionEyebrow, { color: theme.muted }]}>Karriera</Text>
+            <Text style={[styles.sectionEyebrow, { color: theme.muted }]}>{t("Karriera")}</Text>
             <Text style={[styles.body, { color: theme.text }]}>{careerText}</Text>
           </View>
         ) : null}
@@ -301,7 +303,7 @@ export default function PublicCvScreen({ route, navigation }) {
 
       {detailStats.length ? (
         <View style={[styles.section, { backgroundColor: theme.card, borderColor: theme.border }]}>
-          <Text style={[styles.sectionEyebrow, { color: theme.gold }]}>Stats</Text>
+          <Text style={[styles.sectionEyebrow, { color: theme.gold }]}>{t("Stats")}</Text>
           {detailStats.map((s) => (
             <View key={s.label} style={[styles.detailRow, { borderBottomColor: theme.border }]}>
               <Text style={{ color: theme.muted }}>{s.label}</Text>
@@ -313,8 +315,8 @@ export default function PublicCvScreen({ route, navigation }) {
 
       {gallery.length ? (
         <View style={[styles.section, { backgroundColor: theme.card, borderColor: theme.border }]}>
-          <Text style={[styles.sectionEyebrow, { color: theme.gold }]}>Galerie</Text>
-          <Text style={[styles.sub, { color: theme.muted }]}>Mediat e fundit</Text>
+          <Text style={[styles.sectionEyebrow, { color: theme.gold }]}>{t("Galerie")}</Text>
+          <Text style={[styles.sub, { color: theme.muted }]}>{t("Mediat e fundit")}</Text>
           <View style={styles.galleryGrid}>
             {gallery.slice(0, 5).map((item) => {
               const uri =
@@ -334,7 +336,7 @@ export default function PublicCvScreen({ route, navigation }) {
 
       {matches.length ? (
         <View style={[styles.section, { backgroundColor: theme.card, borderColor: theme.border }]}>
-          <Text style={[styles.sectionEyebrow, { color: theme.gold }]}>Ndeshjet e fundit</Text>
+          <Text style={[styles.sectionEyebrow, { color: theme.gold }]}>{t("Ndeshjet e fundit")}</Text>
           {matches.slice(0, 8).map((m, idx) => (
             <View key={String(m.id || idx)} style={[styles.matchRow, { borderBottomColor: theme.border }]}>
               <Text style={[styles.matchTitle, { color: theme.text }]}>
@@ -353,7 +355,7 @@ export default function PublicCvScreen({ route, navigation }) {
           style={[styles.primaryBtn, { backgroundColor: theme.gold }]}
           onPress={() => openUserProfile(navigation, profileUserId)}
         >
-          <Text style={styles.primaryBtnText}>Shiko profilin e plotë</Text>
+          <Text style={styles.primaryBtnText}>{t("Shiko profilin e plotë")}</Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={[styles.secondaryBtn, { borderColor: theme.border }]}

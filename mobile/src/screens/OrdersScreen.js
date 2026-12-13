@@ -51,7 +51,7 @@ export default function OrdersScreen() {
     return (
       <View style={styles.center}>
         <Text>{error}</Text>
-        <TouchableOpacity onPress={load}><Text style={styles.link}>Provo përsëri</Text></TouchableOpacity>
+        <TouchableOpacity onPress={load}><Text style={styles.link}>{t('retry')}</Text></TouchableOpacity>
       </View>
     );
   }

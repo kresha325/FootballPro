@@ -316,7 +316,7 @@ export default function ClubRosterScreen() {
                   style={styles.input}
                 />
                 <TouchableOpacity style={styles.submitBtn} onPress={handleSubmitRequest}>
-                  <Text style={styles.submitTxt}>Submit Request</Text>
+                  <Text style={styles.submitTxt}>{t("Submit Request")}</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -355,13 +355,13 @@ export default function ClubRosterScreen() {
                     style={[styles.action, styles.ok]}
                     onPress={() => handleStaffAction(item.id, 'active')}
                   >
-                    <Text style={styles.actionText}>Approve</Text>
+                    <Text style={styles.actionText}>{t("Approve")}</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     style={[styles.action, styles.warn]}
                     onPress={() => handleStaffAction(item.id, 'inactive')}
                   >
-                    <Text style={styles.actionText}>Reject</Text>
+                    <Text style={styles.actionText}>{t("Reject")}</Text>
                   </TouchableOpacity>
                 </View>
               ) : null}
@@ -389,15 +389,15 @@ export default function ClubRosterScreen() {
             ) : isClub && isPending && activeTab !== 'staff' ? (
               <View style={styles.actionsRow}>
                 <TouchableOpacity style={[styles.action, styles.ok]} onPress={() => performAction(() => updateMemberStatus(item, 'approved'), item.id)}>
-                  <Text style={styles.actionText}>Approve</Text>
+                  <Text style={styles.actionText}>{t("Approve")}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={[styles.action, styles.warn]} onPress={() => performAction(() => updateMemberStatus(item, 'rejected'), item.id)}>
-                  <Text style={styles.actionText}>Reject</Text>
+                  <Text style={styles.actionText}>{t("Reject")}</Text>
                 </TouchableOpacity>
               </View>
             ) : isClub ? (
               <TouchableOpacity style={[styles.action, styles.remove]} onPress={() => removeRosterMember(item)}>
-                <Text style={styles.actionText}>Remove</Text>
+                <Text style={styles.actionText}>{t("Remove")}</Text>
               </TouchableOpacity>
             ) : null}
           </View>

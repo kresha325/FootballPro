@@ -1097,7 +1097,7 @@ export default function AdminDashboardScreen() {
               onPress={() => setPage((p) => (p < pages ? p + 1 : p))}
               disabled={page >= pages}
             >
-              <Text style={styles.pageTxt}>Next</Text>
+              <Text style={styles.pageTxt}>{t("Next")}</Text>
             </TouchableOpacity>
           </View>
         ) : null

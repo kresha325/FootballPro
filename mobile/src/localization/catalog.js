@@ -1957,6 +1957,700 @@ const phraseRows = {
   "Debit": ["Debit", "Debit", "Belastung", "Débit", "Addebito", "Débito", "Debit", "Isplata", "Borç"],
 
 };
+Object.assign(phraseRows, {
+  "Approve": [
+    "Aprovo",
+    "Approve",
+    "Genehmigen",
+    "Approuver",
+    "Approva",
+    "Aprobar",
+    "Aprobă",
+    "Odobri",
+    "Onayla"
+  ],
+  "Reject": [
+    "Refuzo",
+    "Reject",
+    "Ablehnen",
+    "Refuser",
+    "Rifiuta",
+    "Rechazar",
+    "Respinge",
+    "Odbij",
+    "Reddet"
+  ],
+  "Remove": [
+    "Largo",
+    "Remove",
+    "Entfernen",
+    "Retirer",
+    "Rimuovi",
+    "Eliminar",
+    "Elimină",
+    "Ukloni",
+    "Kaldır"
+  ],
+  "Submit Request": [
+    "Dërgo kërkesën",
+    "Submit request",
+    "Anfrage senden",
+    "Envoyer la demande",
+    "Invia richiesta",
+    "Enviar solicitud",
+    "Trimite cererea",
+    "Pošalji zahtjev",
+    "Talep gönder"
+  ],
+  "Shporta është bosh": [
+    "Shporta është bosh",
+    "Your cart is empty",
+    "Dein Warenkorb ist leer",
+    "Votre panier est vide",
+    "Il carrello è vuoto",
+    "Tu carrito está vacío",
+    "Coșul este gol",
+    "Košarica je prazna",
+    "Sepetin boş"
+  ],
+  "Paguaj me XCoin": [
+    "Paguaj me XCoin",
+    "Pay with XCoin",
+    "Mit XCoin bezahlen",
+    "Payer avec XCoin",
+    "Paga con XCoin",
+    "Pagar con XCoin",
+    "Plătește cu XCoin",
+    "Plati s XCoin",
+    "XCoin ile öde"
+  ]
+});
+Object.assign(phraseRows, {
+  "Performanca": [
+    "Performanca",
+    "Performance",
+    "Leistung",
+    "Performance",
+    "Prestazioni",
+    "Rendimiento",
+    "Performanță",
+    "Učinak",
+    "Performans"
+  ],
+  "Tregu": [
+    "Tregu",
+    "Marketplace",
+    "Marktplatz",
+    "Marché",
+    "Mercato",
+    "Mercado",
+    "Piață",
+    "Tržnica",
+    "Pazar"
+  ],
+  "Portofoli": [
+    "Portofoli",
+    "Wallet",
+    "Geldbörse",
+    "Portefeuille",
+    "Portafoglio",
+    "Cartera",
+    "Portofel",
+    "Novčanik",
+    "Cüzdan"
+  ],
+  "Gola në kohë": [
+    "Gola në kohë",
+    "Goals over time",
+    "Tore im Zeitverlauf",
+    "Buts au fil du temps",
+    "Gol nel tempo",
+    "Goles a lo largo del tiempo",
+    "Goluri în timp",
+    "Golovi tijekom vremena",
+    "Zamana göre goller"
+  ],
+  "Duhet të paktën dy ndeshje për trendin.": [
+    "Duhet të paktën dy ndeshje për trendin.",
+    "At least two matches are needed for a trend.",
+    "Für einen Trend sind mindestens zwei Spiele nötig.",
+    "Deux matchs au moins sont nécessaires pour une tendance.",
+    "Servono almeno due partite per una tendenza.",
+    "Se necesitan al menos dos partidos para una tendencia.",
+    "Sunt necesare cel puțin două meciuri pentru o tendință.",
+    "Za trend su potrebne barem dvije utakmice.",
+    "Trend için en az iki maç gerekir."
+  ],
+  "Nuk ka ndeshje zyrtare. Statistikat vijnë vetëm nga ndeshjet.": [
+    "Nuk ka ndeshje zyrtare. Statistikat vijnë vetëm nga ndeshjet.",
+    "No official matches. Statistics come only from matches.",
+    "Keine offiziellen Spiele. Statistiken stammen nur aus Spielen.",
+    "Aucun match officiel. Les statistiques proviennent uniquement des matchs.",
+    "Nessuna partita ufficiale. Le statistiche provengono solo dalle partite.",
+    "No hay partidos oficiales. Las estadísticas proceden solo de los partidos.",
+    "Nu există meciuri oficiale. Statisticile provin doar din meciuri.",
+    "Nema službenih utakmica. Statistika dolazi samo iz utakmica.",
+    "Resmî maç yok. İstatistikler yalnızca maçlardan gelir."
+  ]
+});
+Object.assign(phraseRows, {
+  "Kthehu": [
+    "Kthehu",
+    "Go back",
+    "Zurück",
+    "Retour",
+    "Indietro",
+    "Volver",
+    "Înapoi",
+    "Natrag",
+    "Geri"
+  ],
+  "Mbyll": [
+    "Mbyll",
+    "Close",
+    "Schließen",
+    "Fermer",
+    "Chiudi",
+    "Cerrar",
+    "Închide",
+    "Zatvori",
+    "Kapat"
+  ],
+  "Anulo": [
+    "Anulo",
+    "Cancel",
+    "Abbrechen",
+    "Annuler",
+    "Annulla",
+    "Cancelar",
+    "Anulează",
+    "Odustani",
+    "İptal"
+  ],
+  "Nuk ka postime.": [
+    "Nuk ka postime.",
+    "No posts.",
+    "Keine Beiträge.",
+    "Aucune publication.",
+    "Nessun post.",
+    "No hay publicaciones.",
+    "Nu există postări.",
+    "Nema objava.",
+    "Gönderi yok."
+  ],
+  "Thirrje hyrëse": [
+    "Thirrje hyrëse",
+    "Incoming call",
+    "Eingehender Anruf",
+    "Appel entrant",
+    "Chiamata in arrivo",
+    "Llamada entrante",
+    "Apel primit",
+    "Dolazni poziv",
+    "Gelen arama"
+  ],
+  "Duke nisur…": [
+    "Duke nisur…",
+    "Starting…",
+    "Wird gestartet…",
+    "Démarrage…",
+    "Avvio…",
+    "Iniciando…",
+    "Se pornește…",
+    "Pokretanje…",
+    "Başlatılıyor…"
+  ],
+  "Hap në YouTube": [
+    "Hap në YouTube",
+    "Open in YouTube",
+    "In YouTube öffnen",
+    "Ouvrir dans YouTube",
+    "Apri in YouTube",
+    "Abrir en YouTube",
+    "Deschide în YouTube",
+    "Otvori na YouTubeu",
+    "YouTube'da aç"
+  ],
+  "Nuk u hap player-i.": [
+    "Nuk u hap player-i.",
+    "Could not open player.",
+    "Player konnte nicht geöffnet werden.",
+    "Impossible d’ouvrir le lecteur.",
+    "Impossibile aprire il lettore.",
+    "No se pudo abrir el reproductor.",
+    "Playerul nu a putut fi deschis.",
+    "Reproduktor se nije otvorio.",
+    "Oynatıcı açılamadı."
+  ]
+});
+Object.assign(phraseRows, {
+  "Ndaj": [
+    "Ndaj",
+    "Share",
+    "Teilen",
+    "Partager",
+    "Condividi",
+    "Compartir",
+    "Distribuie",
+    "Podijeli",
+    "Paylaş"
+  ],
+  "Po ngarkohet CV…": [
+    "Po ngarkohet CV…",
+    "Loading CV…",
+    "Lebenslauf wird geladen…",
+    "Chargement du CV…",
+    "Caricamento CV…",
+    "Cargando CV…",
+    "Se încarcă CV-ul…",
+    "Učitavanje životopisa…",
+    "CV yükleniyor…"
+  ],
+  "Nuk ka bio publike ende.": [
+    "Nuk ka bio publike ende.",
+    "No public bio yet.",
+    "Noch keine öffentliche Biografie.",
+    "Pas encore de bio publique.",
+    "Nessuna bio pubblica.",
+    "Todavía no hay biografía pública.",
+    "Încă nu există o biografie publică.",
+    "Još nema javne biografije.",
+    "Henüz herkese açık biyografi yok."
+  ],
+  "Karriera": [
+    "Karriera",
+    "Career",
+    "Karriere",
+    "Carrière",
+    "Carriera",
+    "Carrera",
+    "Carieră",
+    "Karijera",
+    "Kariyer"
+  ],
+  "Overview": [
+    "Përmbledhje",
+    "Overview",
+    "Übersicht",
+    "Aperçu",
+    "Panoramica",
+    "Resumen",
+    "Prezentare generală",
+    "Pregled",
+    "Genel bakış"
+  ],
+  "Stats": [
+    "Statistikat",
+    "Stats",
+    "Statistiken",
+    "Statistiques",
+    "Statistiche",
+    "Estadísticas",
+    "Statistici",
+    "Statistika",
+    "İstatistikler"
+  ],
+  "Galerie": [
+    "Galeria",
+    "Gallery",
+    "Galerie",
+    "Galerie",
+    "Galleria",
+    "Galería",
+    "Galerie",
+    "Galerija",
+    "Galeri"
+  ],
+  "Mediat e fundit": [
+    "Mediat e fundit",
+    "Recent media",
+    "Neueste Medien",
+    "Médias récents",
+    "Media recenti",
+    "Medios recientes",
+    "Media recente",
+    "Nedavni mediji",
+    "Son medyalar"
+  ],
+  "Ndeshjet e fundit": [
+    "Ndeshjet e fundit",
+    "Recent matches",
+    "Letzte Spiele",
+    "Derniers matchs",
+    "Ultime partite",
+    "Últimos partidos",
+    "Ultimele meciuri",
+    "Posljednje utakmice",
+    "Son maçlar"
+  ],
+  "Shiko profilin e plotë": [
+    "Shiko profilin e plotë",
+    "View full profile",
+    "Vollständiges Profil ansehen",
+    "Voir le profil complet",
+    "Visualizza il profilo completo",
+    "Ver perfil completo",
+    "Vezi profilul complet",
+    "Pogledaj cijeli profil",
+    "Tam profili görüntüle"
+  ],
+  "Provo përsëri": [
+    "Provo përsëri",
+    "Try again",
+    "Erneut versuchen",
+    "Réessayer",
+    "Riprova",
+    "Reintentar",
+    "Încearcă din nou",
+    "Pokušaj ponovno",
+    "Tekrar dene"
+  ]
+});
+Object.assign(phraseRows, {
+  "Statistikat": [
+    "Statistikat",
+    "Statistics",
+    "Statistiken",
+    "Statistiques",
+    "Statistiche",
+    "Estadísticas",
+    "Statistici",
+    "Statistika",
+    "İstatistikler"
+  ],
+  "Matches": [
+    "Ndeshjet",
+    "Matches",
+    "Spiele",
+    "Matchs",
+    "Partite",
+    "Partidos",
+    "Meciuri",
+    "Utakmice",
+    "Maçlar"
+  ],
+  "Goals": [
+    "Golat",
+    "Goals",
+    "Tore",
+    "Buts",
+    "Gol",
+    "Goles",
+    "Goluri",
+    "Golovi",
+    "Goller"
+  ],
+  "të përfunduara": [
+    "të përfunduara",
+    "completed",
+    "abgeschlossen",
+    "terminés",
+    "concluse",
+    "finalizados",
+    "finalizate",
+    "završene",
+    "tamamlandı"
+  ],
+  "në turne": [
+    "në turne",
+    "in tournament",
+    "im Turnier",
+    "dans le tournoi",
+    "nel torneo",
+    "en el torneo",
+    "în turneu",
+    "na turniru",
+    "turnuvada"
+  ],
+  "Golashënuesi kryesor": [
+    "Golashënuesi kryesor",
+    "Top scorer",
+    "Toptorschütze",
+    "Meilleur buteur",
+    "Capocannoniere",
+    "Máximo goleador",
+    "Golgheter",
+    "Najbolji strijelac",
+    "Gol kralı"
+  ],
+  "Kryesuesi i pikëve": [
+    "Kryesuesi i pikëve",
+    "Points leader",
+    "Punkteführer",
+    "Leader aux points",
+    "Leader per punti",
+    "Líder en puntos",
+    "Lider la puncte",
+    "Vodeći po bodovima",
+    "Puan lideri"
+  ],
+  "Rezultatet e fundit": [
+    "Rezultatet e fundit",
+    "Recent results",
+    "Letzte Ergebnisse",
+    "Derniers résultats",
+    "Ultimi risultati",
+    "Últimos resultados",
+    "Ultimele rezultate",
+    "Posljednji rezultati",
+    "Son sonuçlar"
+  ],
+  "Krijuesi": [
+    "Krijuesi",
+    "Creator",
+    "Ersteller",
+    "Créateur",
+    "Creatore",
+    "Creador",
+    "Creator",
+    "Kreator",
+    "Oluşturan"
+  ],
+  "Bashkohu": [
+    "Bashkohu",
+    "Join",
+    "Beitreten",
+    "Rejoindre",
+    "Partecipa",
+    "Unirse",
+    "Alătură-te",
+    "Pridruži se",
+    "Katıl"
+  ],
+  "Dil": [
+    "Dil",
+    "Leave",
+    "Verlassen",
+    "Quitter",
+    "Esci",
+    "Salir",
+    "Părăsește",
+    "Napusti",
+    "Ayrıl"
+  ],
+  "Nis turneun": [
+    "Nis turneun",
+    "Start tournament",
+    "Turnier starten",
+    "Lancer le tournoi",
+    "Avvia torneo",
+    "Iniciar torneo",
+    "Pornește turneul",
+    "Pokreni turnir",
+    "Turnuvayı başlat"
+  ],
+  "Prano": [
+    "Prano",
+    "Accept",
+    "Annehmen",
+    "Accepter",
+    "Accetta",
+    "Aceptar",
+    "Acceptă",
+    "Prihvati",
+    "Kabul et"
+  ],
+  "Refuzo": [
+    "Refuzo",
+    "Reject",
+    "Ablehnen",
+    "Refuser",
+    "Rifiuta",
+    "Rechazar",
+    "Respinge",
+    "Odbij",
+    "Reddet"
+  ],
+  "Shto ndeshje": [
+    "Shto ndeshje",
+    "Add match",
+    "Spiel hinzufügen",
+    "Ajouter un match",
+    "Aggiungi partita",
+    "Añadir partido",
+    "Adaugă meci",
+    "Dodaj utakmicu",
+    "Maç ekle"
+  ],
+  "Ruaj rezultatin": [
+    "Ruaj rezultatin",
+    "Save result",
+    "Ergebnis speichern",
+    "Enregistrer le résultat",
+    "Salva risultato",
+    "Guardar resultado",
+    "Salvează rezultatul",
+    "Spremi rezultat",
+    "Sonucu kaydet"
+  ],
+  "Ruaj statistikat": [
+    "Ruaj statistikat",
+    "Save statistics",
+    "Statistiken speichern",
+    "Enregistrer les statistiques",
+    "Salva statistiche",
+    "Guardar estadísticas",
+    "Salvează statisticile",
+    "Spremi statistiku",
+    "İstatistikleri kaydet"
+  ]
+});
+Object.assign(phraseRows, {
+  "Ndeshja": [
+    "Ndeshja",
+    "Match",
+    "Spiel",
+    "Match",
+    "Partita",
+    "Partido",
+    "Meci",
+    "Utakmica",
+    "Maç"
+  ],
+  "Rezultati zyrtar": [
+    "Rezultati zyrtar",
+    "Official result",
+    "Offizielles Ergebnis",
+    "Résultat officiel",
+    "Risultato ufficiale",
+    "Resultado oficial",
+    "Rezultat oficial",
+    "Službeni rezultat",
+    "Resmî sonuç"
+  ],
+  "Orari dhe vendi": [
+    "Orari dhe vendi",
+    "Schedule and venue",
+    "Spielzeit und Spielort",
+    "Horaire et lieu",
+    "Orario e luogo",
+    "Horario y lugar",
+    "Program și loc",
+    "Termin i mjesto",
+    "Saat ve yer"
+  ],
+  "Ruaj orarin": [
+    "Ruaj orarin",
+    "Save schedule",
+    "Spielplan speichern",
+    "Enregistrer l’horaire",
+    "Salva orario",
+    "Guardar horario",
+    "Salvează programul",
+    "Spremi termin",
+    "Programı kaydet"
+  ],
+  "Fshi ndeshjen": [
+    "Fshi ndeshjen",
+    "Delete match",
+    "Spiel löschen",
+    "Supprimer le match",
+    "Elimina partita",
+    "Eliminar partido",
+    "Șterge meciul",
+    "Izbriši utakmicu",
+    "Maçı sil"
+  ],
+  "Fut rezultatin": [
+    "Fut rezultatin",
+    "Enter result",
+    "Ergebnis eingeben",
+    "Saisir le résultat",
+    "Inserisci risultato",
+    "Introducir resultado",
+    "Introdu rezultatul",
+    "Unesi rezultat",
+    "Sonucu gir"
+  ],
+  "Ekipi": [
+    "Ekipi",
+    "Team",
+    "Mannschaft",
+    "Équipe",
+    "Squadra",
+    "Equipo",
+    "Echipă",
+    "Momčad",
+    "Takım"
+  ],
+  "Golashënuesi": [
+    "Golashënuesi",
+    "Scorer",
+    "Torschütze",
+    "Buteur",
+    "Marcatore",
+    "Goleador",
+    "Marcator",
+    "Strijelac",
+    "Gol atan oyuncu"
+  ],
+  "Asist (opsional)": [
+    "Asist (opsional)",
+    "Assist (optional)",
+    "Vorlage (optional)",
+    "Passe décisive (facultatif)",
+    "Assist (facoltativo)",
+    "Asistencia (opcional)",
+    "Pasă decisivă (opțional)",
+    "Asistencija (neobavezno)",
+    "Asist (isteğe bağlı)"
+  ],
+  "Hiq lojtarin": [
+    "Hiq lojtarin",
+    "Remove player",
+    "Spieler entfernen",
+    "Retirer le joueur",
+    "Rimuovi giocatore",
+    "Quitar jugador",
+    "Elimină jucătorul",
+    "Ukloni igrača",
+    "Oyuncuyu kaldır"
+  ],
+  "Krijo ndeshjen": [
+    "Krijo ndeshjen",
+    "Create match",
+    "Spiel erstellen",
+    "Créer le match",
+    "Crea partita",
+    "Crear partido",
+    "Creează meciul",
+    "Kreiraj utakmicu",
+    "Maç oluştur"
+  ],
+  "Statistikat e lojtarëve": [
+    "Statistikat e lojtarëve",
+    "Player statistics",
+    "Spielerstatistiken",
+    "Statistiques des joueurs",
+    "Statistiche dei giocatori",
+    "Estadísticas de jugadores",
+    "Statisticile jucătorilor",
+    "Statistika igrača",
+    "Oyuncu istatistikleri"
+  ],
+  "Zgjidh Vendas ose Mysafir.": [
+    "Zgjidh Vendas ose Mysafir.",
+    "Select Home or Away.",
+    "Heim oder Gast auswählen.",
+    "Choisissez domicile ou extérieur.",
+    "Seleziona casa o trasferta.",
+    "Selecciona local o visitante.",
+    "Selectează gazdă sau oaspete.",
+    "Odaberi domaćina ili gosta.",
+    "Ev sahibi veya deplasman seçin."
+  ],
+  "Nuk ka ndeshje të planifikuara.": [
+    "Nuk ka ndeshje të planifikuara.",
+    "No scheduled matches.",
+    "Keine geplanten Spiele.",
+    "Aucun match prévu.",
+    "Nessuna partita programmata.",
+    "No hay partidos programados.",
+    "Nu există meciuri programate.",
+    "Nema zakazanih utakmica.",
+    "Planlanmış maç yok."
+  ]
+});
 const sourcePhraseKeys = Object.fromEntries(Object.keys(phraseRows).map((source) => [source, `phrase:${source}`]));
 const phraseCatalogs = Object.fromEntries(LANGUAGES.map(({ code }, index) => [code,
   Object.fromEntries(Object.entries(phraseRows).map(([source, values]) => [`phrase:${source}`, values[index]])),

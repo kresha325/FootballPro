@@ -1,3 +1,4 @@
+import { useLocale } from '../context/LocaleContext';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, StyleSheet, Text, TouchableOpacity, View } from '../theme/nativeComponents';
 import { WebView } from 'react-native-webview';
@@ -9,6 +10,7 @@ import NativeCallRoom from '../livekit/NativeCallRoom';
 import { ensureLiveKitNative } from '../livekit/register';
 
 export default function IncomingCallScreen({ navigation }) {
+  const { t } = useLocale();
   const { token, user } = useAuth();
   const { getSocket } = useSocket();
   const payload = useMemo(() => consumePendingIncomingCall(), []);
@@ -90,7 +92,7 @@ export default function IncomingCallScreen({ navigation }) {
       <View style={styles.centered}>
         <Text style={styles.error}>Të dhënat e thirrjes mungojnë ose skadojnë.</Text>
         <TouchableOpacity style={styles.btn} onPress={() => navigation.goBack()}>
-          <Text style={styles.btnText}>Mbyll</Text>
+          <Text style={styles.btnText}>{t("Mbyll")}</Text>
         </TouchableOpacity>
       </View>
     );
@@ -100,12 +102,12 @@ export default function IncomingCallScreen({ navigation }) {
     if (!WEB_APP_URL) {
       return (
         <View style={styles.centered}>
-          <Text style={styles.title}>Thirrje hyrëse</Text>
+          <Text style={styles.title}>{t("Thirrje hyrëse")}</Text>
           <Text style={styles.body}>
             LiveKit native nuk është i disponueshëm. Vendos WEB_APP_URL ose ndërto me EAS Dev Client.
           </Text>
           <TouchableOpacity style={styles.btn} onPress={() => navigation.goBack()}>
-            <Text style={styles.btnText}>Kthehu</Text>
+            <Text style={styles.btnText}>{t("Kthehu")}</Text>
           </TouchableOpacity>
         </View>
       );

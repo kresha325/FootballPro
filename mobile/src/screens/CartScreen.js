@@ -92,7 +92,7 @@ export default function CartScreen({ navigation }) {
     return (
       <View style={styles.emptyWrap}>
         <Ionicons name="cart-outline" size={64} color="#94a3b8" />
-        <Text style={styles.emptyTitle}>Shporta është bosh</Text>
+        <Text style={styles.emptyTitle}>{t("Shporta është bosh")}</Text>
         <Text style={styles.emptySub}>Shto produkte nga marketplace.</Text>
         <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
           <Text style={styles.backBtnText}>Kthehu te produktet</Text>
@@ -189,7 +189,7 @@ export default function CartScreen({ navigation }) {
         <Text style={styles.totalVal}>{subtotalJonCoin} XCoin</Text>
         <Text style={styles.pendingHint}>Pending derisa shitësi të pranojë — pastaj kalojnë coinat.</Text>
         <TouchableOpacity style={[styles.payBtn, paying && styles.payBtnDisabled]} onPress={pay} disabled={paying}>
-          {paying ? <ActivityIndicator color="#fff" /> : <Text style={styles.payBtnText}>Paguaj me XCoin</Text>}
+          {paying ? <ActivityIndicator color="#fff" /> : <Text style={styles.payBtnText}>{t("Paguaj me XCoin")}</Text>}
         </TouchableOpacity>
       </View>
     </View>

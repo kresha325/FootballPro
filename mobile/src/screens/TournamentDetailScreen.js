@@ -1,3 +1,4 @@
+import { useLocale } from '../context/LocaleContext';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import {
@@ -87,35 +88,36 @@ function countGoalsBySide(events) {
 }
 
 function TournamentStatsBlock({ stats, onOpenMatch }) {
+  const { t } = useLocale();
   if (!stats || typeof stats !== 'object') return null;
 
   const recent = Array.isArray(stats.recentResults) ? stats.recentResults : [];
 
   return (
     <View style={statsStyles.wrap}>
-      <Text style={statsStyles.sectionTitle}>Statistikat</Text>
+      <Text style={statsStyles.sectionTitle}>{t("Statistikat")}</Text>
       <View style={statsStyles.grid}>
         <View style={statsStyles.statBox}>
-          <Text style={statsStyles.statLabel}>Matches</Text>
+          <Text style={statsStyles.statLabel}>{t("Matches")}</Text>
           <Text style={statsStyles.statValue}>
             {stats.finishedMatches ?? 0}/{stats.totalMatches ?? 0}
           </Text>
-          <Text style={statsStyles.statHint}>të përfunduara</Text>
+          <Text style={statsStyles.statHint}>{t("të përfunduara")}</Text>
         </View>
         <View style={statsStyles.statBox}>
-          <Text style={statsStyles.statLabel}>Goals</Text>
+          <Text style={statsStyles.statLabel}>{t("Goals")}</Text>
           <Text style={[statsStyles.statValue, statsStyles.statValueAccent]}>{stats.totalGoals ?? 0}</Text>
-          <Text style={statsStyles.statHint}>në turne</Text>
+          <Text style={statsStyles.statHint}>{t("në turne")}</Text>
         </View>
         <View style={statsStyles.statBox}>
-          <Text style={statsStyles.statLabel}>Golashënuesi kryesor</Text>
+          <Text style={statsStyles.statLabel}>{t("Golashënuesi kryesor")}</Text>
           <Text style={statsStyles.statValueSmall} numberOfLines={1}>
             {stats.topScorerName || '—'}
           </Text>
           <Text style={statsStyles.statHint}>{stats.topScorerGoals ?? 0} gola</Text>
         </View>
         <View style={statsStyles.statBox}>
-          <Text style={statsStyles.statLabel}>Kryesuesi i pikëve</Text>
+          <Text style={statsStyles.statLabel}>{t("Kryesuesi i pikëve")}</Text>
           <Text style={statsStyles.statValueSmall} numberOfLines={1}>
             {stats.topTeamName || '—'}
           </Text>
@@ -128,7 +130,7 @@ function TournamentStatsBlock({ stats, onOpenMatch }) {
       </Text>
       {recent.length > 0 ? (
         <View style={statsStyles.recentWrap}>
-          <Text style={statsStyles.recentTitle}>Rezultatet e fundit</Text>
+          <Text style={statsStyles.recentTitle}>{t("Rezultatet e fundit")}</Text>
           {recent.map((r) => (
             <TouchableOpacity
               key={String(r.id)}
@@ -193,6 +195,7 @@ function participantJoinStatus(p) {
 }
 
 export default function TournamentDetailScreen({ route, navigation }) {
+  const { t } = useLocale();
   const { user } = useAuth();
   const { colors } = useTheme();
   const tournamentId = route?.params?.tournamentId;
@@ -707,7 +710,7 @@ export default function TournamentDetailScreen({ route, navigation }) {
         {tournament?.description ? <Text style={styles.desc}>{tournament.description}</Text> : null}
         {isCreator ? (
           <View style={styles.badgeWrap}>
-            <Text style={styles.badgeText}>Krijuesi</Text>
+            <Text style={styles.badgeText}>{t("Krijuesi")}</Text>
           </View>
         ) : null}
       </View>
@@ -715,7 +718,7 @@ export default function TournamentDetailScreen({ route, navigation }) {
       <View style={styles.actions}>
         {canJoin ? (
           <TouchableOpacity style={styles.primaryBtn} onPress={onJoin}>
-            <Text style={[styles.primaryBtnText, { color: colors.onPrimary }]}>Bashkohu</Text>
+            <Text style={[styles.primaryBtnText, { color: colors.onPrimary }]}>{t("Bashkohu")}</Text>
           </TouchableOpacity>
         ) : null}
         {!isJoined && user?.role === 'athlete' && isLigaTournament && tournament?.status === 'open' ? (
@@ -725,7 +728,7 @@ export default function TournamentDetailScreen({ route, navigation }) {
         ) : null}
         {isJoined && !isCreator && !isInSquad ? (
           <TouchableOpacity style={styles.secondaryBtn} onPress={onLeave}>
-            <Text style={styles.secondaryBtnText}>Dil</Text>
+            <Text style={styles.secondaryBtnText}>{t("Dil")}</Text>
           </TouchableOpacity>
         ) : null}
         {isJoined ? (
@@ -740,7 +743,7 @@ export default function TournamentDetailScreen({ route, navigation }) {
             {startingTournament ? (
               <ActivityIndicator color={colors.onPrimary} size="small" />
             ) : (
-              <Text style={styles.startBtnText}>Nis turneun</Text>
+              <Text style={styles.startBtnText}>{t("Nis turneun")}</Text>
             )}
           </TouchableOpacity>
         ) : null}
@@ -827,10 +830,10 @@ export default function TournamentDetailScreen({ route, navigation }) {
                     {isCreator && tournament?.status === 'open' && joinStatus === 'pending' && uid ? (
                       <View style={styles.participantActions}>
                         <TouchableOpacity style={styles.acceptBtn} onPress={() => onAcceptParticipant(uid)}>
-                          <Text style={styles.acceptBtnText}>Prano</Text>
+                          <Text style={styles.acceptBtnText}>{t("Prano")}</Text>
                         </TouchableOpacity>
                         <TouchableOpacity style={styles.rejectBtn} onPress={() => onRejectParticipant(uid)}>
-                          <Text style={styles.rejectBtnText}>Refuzo</Text>
+                          <Text style={styles.rejectBtnText}>{t("Refuzo")}</Text>
                         </TouchableOpacity>
                       </View>
                     ) : null}
@@ -959,7 +962,7 @@ export default function TournamentDetailScreen({ route, navigation }) {
         <View style={styles.card}>
           {isLigaTournament && isCreator && ['active', 'in_progress'].includes(tournament?.lifecycle || tournament?.status) && clubEntries.length >= 2 ? <TouchableOpacity style={[styles.primaryBtn, { marginBottom: 10 }]} onPress={() => { const now = new Date(); setFixtureDate(new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16)); setManualFixtureOpen(true); }}><Text style={[styles.primaryBtnText, { color: colors.onPrimary }]}>+ Shto ndeshje</Text></TouchableOpacity> : null}
           {matches.length === 0 ? (
-            <Text style={styles.muted}>Nuk ka ndeshje të planifikuara.</Text>
+            <Text style={styles.muted}>{t("Nuk ka ndeshje të planifikuara.")}</Text>
           ) : isKnockoutType && matchesByRound.length > 0 ? (
             matchesByRound.map(({ round, matches: roundMatches }) => (
               <View key={String(round)} style={styles.roundSection}>
@@ -1002,14 +1005,14 @@ export default function TournamentDetailScreen({ route, navigation }) {
         <View style={styles.modalBackdrop}>
           <View style={styles.modalCard}>
             <TouchableOpacity style={styles.modalClose} onPress={() => { setManualFixtureOpen(false); setFixturePickerSide(null); }}><Text style={styles.modalCloseText}>Mbyll</Text></TouchableOpacity>
-            <Text style={styles.modalTitle}>Shto ndeshje</Text>
+            <Text style={styles.modalTitle}>{t("Shto ndeshje")}</Text>
             <Text style={styles.muted}>Mund të përdorësh datë të kaluar për ndeshjet e këtij sezoni.</Text>
             <TouchableOpacity style={[styles.secondaryBtn, { marginTop: 8 }]} onPress={() => setFixturePickerSide('home')}><Text style={styles.secondaryBtnText}>Vendas: {clubEntries.find((entry) => String(entry.id) === fixtureHomeId)?.clubName || 'Zgjidh klubin'}</Text></TouchableOpacity>
             <TouchableOpacity style={[styles.secondaryBtn, { marginTop: 8 }]} onPress={() => setFixturePickerSide('away')}><Text style={styles.secondaryBtnText}>Mysafir: {clubEntries.find((entry) => String(entry.id) === fixtureAwayId)?.clubName || 'Zgjidh klubin'}</Text></TouchableOpacity>
             <TextInput style={[styles.input, { marginTop: 8 }]} value={fixtureDate} onChangeText={setFixtureDate} placeholder="YYYY-MM-DDTHH:mm (ora lokale)" />
             <TextInput style={[styles.input, { marginTop: 8 }]} value={fixtureVenue} onChangeText={setFixtureVenue} placeholder="Stadiumi" />
             {fixturePickerSide ? <ScrollView style={{ maxHeight: 220, marginTop: 8 }}>{clubEntries.map((entry) => <TouchableOpacity key={entry.id} style={styles.participantRow} onPress={() => { if (fixturePickerSide === 'home') setFixtureHomeId(String(entry.id)); else setFixtureAwayId(String(entry.id)); setFixturePickerSide(null); }}><Text style={styles.row}>{entry.clubName}</Text></TouchableOpacity>)}</ScrollView> : null}
-            <TouchableOpacity style={[styles.primaryBtn, { marginTop: 10 }]} disabled={savingFixture} onPress={createManualFixture}>{savingFixture ? <ActivityIndicator color={colors.onPrimary} size="small" /> : <Text style={[styles.primaryBtnText, { color: colors.onPrimary }]}>Krijo ndeshjen</Text>}</TouchableOpacity>
+            <TouchableOpacity style={[styles.primaryBtn, { marginTop: 10 }]} disabled={savingFixture} onPress={createManualFixture}>{savingFixture ? <ActivityIndicator color={colors.onPrimary} size="small" /> : <Text style={[styles.primaryBtnText, { color: colors.onPrimary }]}>{t("Krijo ndeshjen")}</Text>}</TouchableOpacity>
           </View>
         </View>
       </Modal>
@@ -1024,7 +1027,7 @@ export default function TournamentDetailScreen({ route, navigation }) {
             {matchModal.error ? <Text style={styles.error}>{matchModal.error}</Text> : null}
             {matchModal.data?.match ? (
               <ScrollView>
-                <Text style={styles.modalTitle}>Ndeshja</Text>
+                <Text style={styles.modalTitle}>{t("Ndeshja")}</Text>
                 <Text style={styles.row}>
                   {matchModal.data.match.homeName || matchModal.data.match.homeClubEntry?.clubName || participantLabel(matchModal.data.match.homeUser, pt)} vs{' '}
                   {matchModal.data.match.awayName || matchModal.data.match.awayClubEntry?.clubName || participantLabel(matchModal.data.match.awayUser, pt)}
@@ -1038,7 +1041,7 @@ export default function TournamentDetailScreen({ route, navigation }) {
                   <Text style={[styles.officialScore, { color: colors.text }]}>
                     {matchModal.data.match.scoreHome ?? '—'} : {matchModal.data.match.scoreAway ?? '—'}
                   </Text>
-                  <Text style={[styles.officialScoreLabel, { color: colors.muted }]}>Rezultati zyrtar</Text>
+                  <Text style={[styles.officialScoreLabel, { color: colors.muted }]}>{t("Rezultati zyrtar")}</Text>
                 </View>
                 <Text style={styles.muted}>
                   Status: {matchModal.data.match.status}
@@ -1047,20 +1050,20 @@ export default function TournamentDetailScreen({ route, navigation }) {
                 </Text>
                 {canEditMatchScore(matchModal.data.match) ? (
                   <View style={styles.clubStatsEditor}>
-                    <Text style={styles.sectionTitle}>Orari dhe vendi</Text>
+                    <Text style={styles.sectionTitle}>{t("Orari dhe vendi")}</Text>
                     <Text style={styles.muted}>Data/ora lokale: YYYY-MM-DDTHH:mm</Text>
                     <TextInput style={styles.input} value={matchDateInput} onChangeText={setMatchDateInput} placeholder="2026-11-10T18:30" />
                     <TextInput style={[styles.input, { marginTop: 6 }]} value={matchVenueInput} onChangeText={setMatchVenueInput} placeholder="Stadiumi / vendi" />
                     <TextInput style={[styles.input, { marginTop: 6 }]} value={matchRefereeInput} onChangeText={setMatchRefereeInput} placeholder="Gjyqtari" />
-                    <TouchableOpacity style={[styles.secondaryBtn, { marginTop: 8 }]} disabled={savingSchedule} onPress={onSaveMatchSchedule}>{savingSchedule ? <ActivityIndicator color="#9A6B12" size="small" /> : <Text style={styles.secondaryBtnText}>Ruaj orarin</Text>}</TouchableOpacity>
+                    <TouchableOpacity style={[styles.secondaryBtn, { marginTop: 8 }]} disabled={savingSchedule} onPress={onSaveMatchSchedule}>{savingSchedule ? <ActivityIndicator color="#9A6B12" size="small" /> : <Text style={styles.secondaryBtnText}>{t("Ruaj orarin")}</Text>}</TouchableOpacity>
                   </View>
                 ) : null}
                 {canEditMatchScore(matchModal.data.match) ? (
-                  isLigaTournament ? <TouchableOpacity style={styles.rejectBtn} onPress={() => deleteMatch(matchModal.data.match.id)}><Text style={styles.rejectBtnText}>Fshi ndeshjen</Text></TouchableOpacity> : null
+                  isLigaTournament ? <TouchableOpacity style={styles.rejectBtn} onPress={() => deleteMatch(matchModal.data.match.id)}><Text style={styles.rejectBtnText}>{t("Fshi ndeshjen")}</Text></TouchableOpacity> : null
                 ) : null}
                 {canEditMatchScore(matchModal.data.match) ? (
                   <View style={styles.scoreForm}>
-                    <Text style={styles.scoreFormTitle}>Fut rezultatin</Text>
+                    <Text style={styles.scoreFormTitle}>{t("Fut rezultatin")}</Text>
                     <View style={styles.scoreRow}>
                       <TextInput
                         style={styles.scoreInput}
@@ -1111,7 +1114,7 @@ export default function TournamentDetailScreen({ route, navigation }) {
                               <Text style={styles.rejectBtnText}>Fshi</Text>
                             </TouchableOpacity>
                           </View>
-                          <Text style={styles.muted}>Ekipi</Text>
+                          <Text style={styles.muted}>{t("Ekipi")}</Text>
                           <View style={styles.sideRow}>
                             {[
                               { key: 'home', label: 'Vendas' },
@@ -1133,9 +1136,9 @@ export default function TournamentDetailScreen({ route, navigation }) {
                               </TouchableOpacity>
                             ))}
                           </View>
-                          <Text style={styles.muted}>Golashënuesi</Text>
+                          <Text style={styles.muted}>{t("Golashënuesi")}</Text>
                           {!side ? (
-                            <Text style={styles.muted}>Zgjidh Vendas ose Mysafir.</Text>
+                            <Text style={styles.muted}>{t("Zgjidh Vendas ose Mysafir.")}</Text>
                           ) : (
                             <>
                             {sideMembers.length > 0 && (
@@ -1178,7 +1181,7 @@ export default function TournamentDetailScreen({ route, navigation }) {
                             value={ev.minute || ''}
                             onChangeText={(v) => updateGoalEvent(index, { minute: v })}
                           />
-                          <Text style={styles.muted}>Asist (opsional)</Text>
+                          <Text style={styles.muted}>{t("Asist (opsional)")}</Text>
                           {side ? (
                             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                               <TouchableOpacity
@@ -1232,7 +1235,7 @@ export default function TournamentDetailScreen({ route, navigation }) {
                       {savingScore ? (
                         <ActivityIndicator color={colors.onPrimary} size="small" />
                       ) : (
-                        <Text style={[styles.primaryBtnText, { color: colors.onPrimary }]}>Ruaj rezultatin</Text>
+                        <Text style={[styles.primaryBtnText, { color: colors.onPrimary }]}>{t("Ruaj rezultatin")}</Text>
                       )}
                     </TouchableOpacity>
                   </View>
@@ -1243,7 +1246,7 @@ export default function TournamentDetailScreen({ route, navigation }) {
                 )}
                 {canEditMatchPlayerStats(matchModal.data.match) && matchModal.data.match.status === 'finished' ? (
                   <View style={styles.clubStatsEditor}>
-                    <Text style={styles.sectionTitle}>Statistikat e lojtarëve</Text>
+                    <Text style={styles.sectionTitle}>{t("Statistikat e lojtarëve")}</Text>
                     <Text style={styles.muted}>Golat e regjistruar për lojtarët duhet të jenë brenda rezultatit zyrtar.</Text>
                     {matchPlayerStats.map((row, index) => {
                       const manager = canEditMatchScore(matchModal.data.match);
@@ -1257,13 +1260,13 @@ export default function TournamentDetailScreen({ route, navigation }) {
                           {manager || user?.role === 'coach' ? <View style={styles.sideRow}>{[{ key: 'home', label: matchModal.data.match.homeName || 'Vendas' }, { key: 'away', label: matchModal.data.match.awayName || 'Mysafir' }].map((opt) => <TouchableOpacity key={opt.key} onPress={() => { if (user?.role === 'coach') setCoachStatsSide(opt.key); setMatchPlayerStats((all) => all.map((item, i) => i === index ? { ...item, side: opt.key, userId: '' } : item)); }} style={[styles.chipBtn, side === opt.key && styles.chipBtnActive]}><Text style={[styles.chipBtnText, side === opt.key && styles.chipBtnTextActive]}>{opt.label}</Text></TouchableOpacity>)}</View> : <Text style={styles.row}>{side === 'home' ? matchModal.data.match.homeName || 'Vendas' : matchModal.data.match.awayName || 'Mysafir'}</Text>}
                           <ScrollView horizontal showsHorizontalScrollIndicator={false}>{roster.map((athlete) => { const id = athleteId(athlete); const selected = String(row.userId) === String(id); return <TouchableOpacity key={id} disabled={!editable} onPress={() => setMatchPlayerStats((all) => all.map((item, i) => i === index ? { ...item, userId: String(id), athleteName: '', athleteIdentityKey: null } : item))} style={[styles.chipBtn, selected && styles.chipBtnActive]}><Text style={[styles.chipBtnText, selected && styles.chipBtnTextActive]}>{athleteLabel(athlete)}</Text></TouchableOpacity>; })}</ScrollView>
                           <View style={styles.clubPlayerRow}>{[['minutes', 'Minuta'], ['goals', 'Gola'], ['assists', 'Asiste'], ['yellowCards', 'Të verdhë'], ['redCards', 'Të kuq']].map(([field, label]) => <TextInput key={field} accessibilityLabel={label} style={styles.statInput} editable={editable} keyboardType="number-pad" placeholder={label} value={row[field]} onChangeText={(value) => setMatchPlayerStats((all) => all.map((item, i) => i === index ? { ...item, [field]: value } : item))} />)}</View>
-                          {editable ? <TouchableOpacity onPress={() => setMatchPlayerStats((all) => all.filter((_, i) => i !== index))}><Text style={styles.rejectBtnText}>Hiq lojtarin</Text></TouchableOpacity> : null}
+                          {editable ? <TouchableOpacity onPress={() => setMatchPlayerStats((all) => all.filter((_, i) => i !== index))}><Text style={styles.rejectBtnText}>{t("Hiq lojtarin")}</Text></TouchableOpacity> : null}
                         </View>
                       );
                     })}
                     <View style={styles.actionRow}>
                       <TouchableOpacity style={styles.secondaryBtn} onPress={() => setMatchPlayerStats((all) => [...all, { userId: '', athleteName: '', side: clubStatsSide(matchModal.data.match) || coachStatsSide || 'home', minutes: '0', goals: '0', assists: '0', yellowCards: '0', redCards: '0' }])}><Text style={styles.secondaryBtnText}>+ Shto lojtar</Text></TouchableOpacity>
-                      <TouchableOpacity style={[styles.primaryBtn, savingPlayerStats && styles.btnDisabled]} disabled={savingPlayerStats} onPress={onSaveMatchPlayerStats}>{savingPlayerStats ? <ActivityIndicator color={colors.onPrimary} size="small" /> : <Text style={[styles.primaryBtnText, { color: colors.onPrimary }]}>Ruaj statistikat</Text>}</TouchableOpacity>
+                      <TouchableOpacity style={[styles.primaryBtn, savingPlayerStats && styles.btnDisabled]} disabled={savingPlayerStats} onPress={onSaveMatchPlayerStats}>{savingPlayerStats ? <ActivityIndicator color={colors.onPrimary} size="small" /> : <Text style={[styles.primaryBtnText, { color: colors.onPrimary }]}>{t("Ruaj statistikat")}</Text>}</TouchableOpacity>
                     </View>
                   </View>
                 ) : null}

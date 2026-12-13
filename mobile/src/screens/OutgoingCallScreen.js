@@ -1,3 +1,4 @@
+import { useLocale } from '../context/LocaleContext';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -20,6 +21,7 @@ import NativeCallRoom from '../livekit/NativeCallRoom';
 import { ensureLiveKitNative } from '../livekit/register';
 
 function WebOutgoingFallback({ uri, injectedBefore, navigation }) {
+  const { t } = useLocale();
   return (
     <WebView
       style={styles.webview}
@@ -39,6 +41,7 @@ function WebOutgoingFallback({ uri, injectedBefore, navigation }) {
 }
 
 export default function OutgoingCallScreen({ route, navigation }) {
+  const { t } = useLocale();
   const { targetUserId, audioOnly = false } = route.params || {};
   const { token, user } = useAuth();
   const { getSocket, socketConnected } = useSocket();
@@ -200,7 +203,7 @@ export default function OutgoingCallScreen({ route, navigation }) {
       <View style={styles.centered}>
         <Text style={styles.error}>Mungon përdoruesi i synuar.</Text>
         <TouchableOpacity style={styles.btn} onPress={() => navigation.goBack()}>
-          <Text style={styles.btnText}>Kthehu</Text>
+          <Text style={styles.btnText}>{t("Kthehu")}</Text>
         </TouchableOpacity>
       </View>
     );
@@ -215,7 +218,7 @@ export default function OutgoingCallScreen({ route, navigation }) {
             LiveKit native nuk është i disponueshëm (Expo Go). Vendos WEB_APP_URL ose ndërto me EAS Dev Client.
           </Text>
           <TouchableOpacity style={styles.btn} onPress={() => navigation.goBack()}>
-            <Text style={styles.btnText}>Kthehu</Text>
+            <Text style={styles.btnText}>{t("Kthehu")}</Text>
           </TouchableOpacity>
         </View>
       );
@@ -231,7 +234,7 @@ export default function OutgoingCallScreen({ route, navigation }) {
           <Text style={styles.btnText}>Provo me WebView</Text>
         </TouchableOpacity>
         <TouchableOpacity style={[styles.btn, styles.btnSecondary]} onPress={() => navigation.goBack()}>
-          <Text style={styles.btnText}>Kthehu</Text>
+          <Text style={styles.btnText}>{t("Kthehu")}</Text>
         </TouchableOpacity>
       </View>
     );
@@ -242,9 +245,9 @@ export default function OutgoingCallScreen({ route, navigation }) {
       <View style={styles.centeredDark}>
         <ActivityIndicator size="large" color="#5eead4" />
         <Text style={styles.ringTitle}>{peerLabel || 'Duke telefonuar…'}</Text>
-        <Text style={styles.ringHint}>Duke nisur…</Text>
+        <Text style={styles.ringHint}>{t("Duke nisur…")}</Text>
         <TouchableOpacity style={styles.hangup} onPress={hangUp}>
-          <Text style={styles.hangupText}>Anulo</Text>
+          <Text style={styles.hangupText}>{t("Anulo")}</Text>
         </TouchableOpacity>
       </View>
     );
