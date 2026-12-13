@@ -6,7 +6,7 @@ on:
       platform:
         description: "Build platform"
         required: true
-        default: "android"
+        default: "ios"
         type: choice
         options:
           - android
@@ -34,7 +34,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
           cache-dependency-path: mobile/package-lock.json
 
@@ -45,8 +45,7 @@ jobs:
       - name: Setup Expo and EAS CLI
         uses: expo/expo-github-action@v9
         with:
-          expo-version: latest
-          eas-version: latest
+          eas-version: "28.3.1"
           token: ${{ secrets.EXPO_TOKEN }}
 
       - name: Trigger EAS Build
