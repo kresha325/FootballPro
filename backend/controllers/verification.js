@@ -567,7 +567,7 @@ exports.parentConfirm = async (req, res) => {
       if (!communication) {
         const raw=req.body?.websiteClubIds;
         const selected=new Set((Array.isArray(raw)?raw:raw?[raw]:[]).map(Number));
-        const clubs=await websiteClubs(lockedUser.id,transaction);
+        const clubs=selected.size ? await websiteClubs(lockedUser.id,transaction) : [];
         consent.consentScope=[...CONSENT_SCOPE,...clubs.filter(c=>selected.has(c.userId)).map(c=>({purpose:'club_website_publication',clubId:c.userId,publishName:true,publishCategory:true}))];
       }
       consent.guardianName = guardianName;
