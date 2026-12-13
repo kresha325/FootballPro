@@ -1046,9 +1046,9 @@ const Profile = () => {
 
       {/* Tabs & Content */}
       <div className="mx-auto mt-6 max-w-7xl">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 gap-6">
           {/* Main Content - Tabs */}
-          <div className="lg:col-span-3">
+          <div className="min-w-0 w-full">
             <div className="xt-card overflow-hidden">
               {/* Tab Navigation */}
               <div className="border-b border-gray-200 dark:border-gray-700">
@@ -1059,7 +1059,7 @@ const Profile = () => {
                   role="tab"
                   aria-selected={activeTab === tab.key}
                   onClick={() => setActiveTab(tab.key)}
-                  className={`min-h-12 whitespace-nowrap border-b-2 px-3 py-3 font-medium transition ${
+                  className={`min-h-12 shrink-0 lg:flex-1 whitespace-nowrap border-b-2 px-3 py-3 font-medium transition ${
                     activeTab === tab.key
                       ? 'xt-profile-tab-active border-[var(--xt-profile-accent)] text-[var(--xt-profile-accent)]'
                       : 'border-transparent text-[var(--xt-color-text-muted)] hover:text-[var(--xt-color-text)]'
