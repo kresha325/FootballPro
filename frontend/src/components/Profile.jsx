@@ -837,9 +837,9 @@ const Profile = () => {
                     </span>
                   )
                 ) : null}
-                {isAthlete && profile.age && profile.ageGroup && (
+                {isAthlete && profile.age != null && (
                   <span className="xt-badge xt-badge-gold px-3 py-1 text-sm">
-                    {profile.age} vjeç · {profile.ageGroup}
+                    {profile.age} vjeç
                   </span>
                 )}
                 {profile.position && !isOrgProfileRole(profile.role) && (
@@ -884,6 +884,9 @@ const Profile = () => {
                     </span>
                   )
                 )}
+                {isAthlete && [...new Set((profile.rosterAssignments || []).filter(a => Number(a.clubId) === Number(profile.clubId)).map(a => a.label).filter(Boolean))].map(label => (
+                  <span key={label} className="xt-badge xt-badge-gold px-3 py-1 text-sm">{label}</span>
+                ))}
                 {isOrgProfileRole(profile.role) && profile.club && profile.role !== 'club' && (
                   <span className="bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-200 px-3 py-1 rounded-full text-sm font-medium flex items-center gap-2">
                     {profile.club}
