@@ -69,8 +69,10 @@ router.get('/:clubId', async (req,res,next) => {
       const date=new Date(/^\d{4}-\d{2}-\d{2}$/.test(expiry)?expiry+'T23:59:59.999Z':expiry);
       return Number.isFinite(date.getTime()) && date>=new Date();
     }).map(s=>({name:[s.staff.firstName,s.staff.lastName].filter(Boolean).join(' '),role:s.staffRole,category:s.teamType})).filter(s=>s.name);
+    const members=await ClubMember.findAll({where:{clubId:id,status:'approved',...activeDates()},attributes:['competitionCategory','teamType','squadGroup']});
+    const groups=[...new Map(members.filter(m=>/^u\d+$/i.test(m.competitionCategory||m.teamType)||/^senior$/i.test(m.competitionCategory||'')).map(m=>{const category=categoryOf(m.competitionCategory||m.teamType),subgroup=m.squadGroup||'';return [category+':'+subgroup,{category,subgroup}]})).values()];
     res.set('Cache-Control','no-store');
-    return res.json({clubId:id,name:profile?.club||null,founded:profile?.founded||null,clubLogo:profile?.clubLogo||profile?.profilePhoto||null,bio:profile?.bio||null,coverPhoto:profile?.coverPhoto||null,city:profile?.city||null,coaches,athletes:await loadAcademyRoster(id),trainingSchedule:publicTrainingSchedule(profile?.trainingSchedule || [])});
+    return res.json({groups,clubId:id,name:profile?.club||null,founded:profile?.founded||null,clubLogo:profile?.clubLogo||profile?.profilePhoto||null,bio:profile?.bio||null,coverPhoto:profile?.coverPhoto||null,city:profile?.city||null,coaches,athletes:await loadAcademyRoster(id),trainingSchedule:publicTrainingSchedule(profile?.trainingSchedule || [])});
   } catch(error){return next(error);}
 });
 module.exports=router;
