@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocale } from '../../contexts/LocaleContext';
 import { Link } from 'react-router-dom';
 import API, { extractApiMessage } from '../../services/api';
 
@@ -20,6 +21,10 @@ function StateBlock({ title, body, action }) {
 }
 
 export default function CalendarPage() {
+  const {t}=useLocale();
+  const [training,setTraining]=useState([]);
+  const [trainingError,setTrainingError]=useState(false);
+  useEffect(()=>{let active=true;if(localStorage.getItem('token'))API.get('/academies/me/calendar').then(r=>{if(active)setTraining(r.data.trainingSchedule||[])}).catch(()=>{if(active)setTrainingError(true)});return()=>{active=false}},[]);
   const [view, setView] = useState('upcoming');
   const [filters, setFilters] = useState({ competitionId: '', season: '', clubId: '', playerId: '', date: '', status: '' });
   const [matches, setMatches] = useState([]);
@@ -55,6 +60,7 @@ export default function CalendarPage() {
 
   return (
     <div className="space-y-4 py-4">
+      {(training.length>0||trainingError)&&<section className="xt-card p-4 space-y-2"><h2 className="font-semibold">{t('Oraret e stërvitjeve')}</h2>{trainingError&&<p>{t('Gabim gjatë ngarkimit.')}</p>}{training.map((r,i)=><div key={i}><strong>{r.club} · {r.category}{r.subgroup?' – '+r.subgroup:''}</strong><p>{r.days.map(d=>t(['Hënë','Martë','Mërkurë','Enjte','Premte','Shtunë','Diel'][d-1])).join(' · ')} · {r.start}–{r.end}</p></div>)}</section>}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-[var(--xt-color-text)]">Kalendari i ndeshjeve</h1>
