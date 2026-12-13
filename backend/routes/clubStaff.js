@@ -211,8 +211,9 @@ router.patch('/:staffMemberId', protect, async (req, res) => {
     if (teamType) staffMember.teamType = teamType;
     if (contractUntil) staffMember.contractUntil = contractUntil;
     
-    if (status === 'active' && !staffMember.joinedAt) {
-      staffMember.joinedAt = new Date();
+    if (status === 'active') {
+      if (!staffMember.joinedAt) staffMember.joinedAt = new Date();
+      staffMember.leftAt = null;
     }
     if (status === 'inactive' && !staffMember.leftAt) {
       staffMember.leftAt = new Date();
@@ -231,6 +232,9 @@ router.patch('/:staffMemberId', protect, async (req, res) => {
 
     res.json(withAbsoluteStaffPhotos(req, result ? [result] : [])[0] || result);
   } catch (error) {
+    if (error.name === 'SequelizeUniqueConstraintError') {
+      return res.status(409).json({ msg: 'Staff assignment already exists' });
+    }
     console.error('Update staff error:', error);
     res.status(500).json({ msg: 'Server error' });
   }
