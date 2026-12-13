@@ -3,6 +3,10 @@ const { Op } = require('sequelize');
 const User = require('../models/User');
 const Profile = require('../models/Profile');
 const ClubStaff = require('../models/ClubStaff');
+const ClubMember = require('../models/ClubMember');
+const categoryOf = value => String(value || '').toUpperCase().replace(/^FIRST_TEAM$/, 'SENIOR');
+const activeDates = () => ({leftAt:null,[Op.or]:[{joinedAt:null},{joinedAt:{[Op.lte]:new Date()}}]});
+const validContract = value => { const v=String(value||'').trim(); if(!v||v.toLowerCase()==='vazhdon') return true; const d=new Date(/^\d{4}-\d{2}-\d{2}$/.test(v)?v+'T23:59:59.999Z':v); return Number.isFinite(d.getTime())&&d>=new Date(); };
 const auth = require('../middleware/auth');
 const { normalizeTrainingSchedule, publicTrainingSchedule } = require('../utils/trainingSchedule');
 async function ownClub(req,res,next) {
@@ -30,6 +34,24 @@ router.put('/me/training-schedule',auth,ownClub,async(req,res,next)=>{
     const [count]=await Profile.update({trainingSchedule:rows},{where:{userId:req.user.id}});
     if(!count) return res.sendStatus(404);
     res.set('Cache-Control','no-store').json({trainingSchedule:rows});
+  } catch(e){next(e);}
+});
+router.get('/me/calendar',auth,async(req,res,next)=>{
+  try {
+    const role=req.user.role;
+    let assignments=[];
+    if(role==='athlete'){
+      const rows=await ClubMember.findAll({where:{athleteId:req.user.id,status:'approved',...activeDates()},attributes:['clubId','competitionCategory','teamType','squadGroup']});
+      assignments=rows.map(r=>({clubId:r.clubId,category:categoryOf(r.competitionCategory||r.teamType),subgroup:r.squadGroup||''}));
+    } else if(role==='coach'){
+      const rows=await ClubStaff.findAll({where:{staffId:req.user.id,status:'active',...activeDates()},attributes:['clubId','teamType','contractUntil']});
+      assignments=rows.filter(r=>validContract(r.contractUntil)).map(r=>({clubId:r.clubId,category:categoryOf(r.teamType),allSubgroups:true}));
+    } else if(role==='club') assignments=[{clubId:req.user.id,all:true}];
+    const ids=[...new Set(assignments.map(a=>a.clubId))];
+    const clubs=await User.findAll({where:{id:ids,role:'club',adminVerified:true,bannedAt:null,deletedAt:null},attributes:['id']});
+    const profiles=await Profile.findAll({where:{userId:clubs.map(c=>c.id)},attributes:['userId','club','trainingSchedule']});
+    const trainingSchedule=profiles.flatMap(p=>normalizeTrainingSchedule(p.trainingSchedule||[]).filter(r=>assignments.some(a=>a.clubId===p.userId&&(a.all||(a.category===r.category&&(a.allSubgroups||!r.subgroup||a.subgroup===r.subgroup))))).map(({coachId,isPublic,...r})=>({...r,clubId:p.userId,club:p.club})));
+    res.set('Cache-Control','no-store').json({trainingSchedule});
   } catch(e){next(e);}
 });
 router.get('/:clubId', async (req,res,next) => {
