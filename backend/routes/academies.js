@@ -7,6 +7,7 @@ const ClubMember = require('../models/ClubMember');
 const categoryOf = value => String(value || '').toUpperCase().replace(/^FIRST_TEAM$/, 'SENIOR');
 const activeDates = () => ({leftAt:null,[Op.or]:[{joinedAt:null},{joinedAt:{[Op.lte]:new Date()}}]});
 const validContract = value => { const v=String(value||'').trim(); if(!v||v.toLowerCase()==='vazhdon') return true; const d=new Date(/^\d{4}-\d{2}-\d{2}$/.test(v)?v+'T23:59:59.999Z':v); return Number.isFinite(d.getTime())&&d>=new Date(); };
+const {loadAcademyRoster}=require('../utils/academyRoster');
 const auth = require('../middleware/auth');
 const { normalizeTrainingSchedule, publicTrainingSchedule } = require('../utils/trainingSchedule');
 async function ownClub(req,res,next) {
@@ -69,7 +70,7 @@ router.get('/:clubId', async (req,res,next) => {
       return Number.isFinite(date.getTime()) && date>=new Date();
     }).map(s=>({name:[s.staff.firstName,s.staff.lastName].filter(Boolean).join(' '),role:s.staffRole,category:s.teamType})).filter(s=>s.name);
     res.set('Cache-Control','no-store');
-    return res.json({clubId:id,name:profile?.club||null,founded:profile?.founded||null,coaches,athletes:[],trainingSchedule:publicTrainingSchedule(profile?.trainingSchedule || [])});
+    return res.json({clubId:id,name:profile?.club||null,founded:profile?.founded||null,coaches,athletes:await loadAcademyRoster(id),trainingSchedule:publicTrainingSchedule(profile?.trainingSchedule || [])});
   } catch(error){return next(error);}
 });
 module.exports=router;
