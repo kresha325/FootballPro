@@ -1125,7 +1125,7 @@ const styles = StyleSheet.create({
   statGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginBottom: 8 },
   statCard: {
     width: '48%',
-    minWidth: 140,
+    minWidth: 0,
     borderRadius: 12,
     borderWidth: 1,
     paddingVertical: 14,
