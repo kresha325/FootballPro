@@ -2183,6 +2183,129 @@ Object.assign(phraseRows, {
     "Oynatıcı açılamadı."
   ]
 });
+Object.assign(phraseRows, {
+  "Ndaj": [
+    "Ndaj",
+    "Share",
+    "Teilen",
+    "Partager",
+    "Condividi",
+    "Compartir",
+    "Distribuie",
+    "Podijeli",
+    "Paylaş"
+  ],
+  "Po ngarkohet CV…": [
+    "Po ngarkohet CV…",
+    "Loading CV…",
+    "Lebenslauf wird geladen…",
+    "Chargement du CV…",
+    "Caricamento CV…",
+    "Cargando CV…",
+    "Se încarcă CV-ul…",
+    "Učitavanje životopisa…",
+    "CV yükleniyor…"
+  ],
+  "Nuk ka bio publike ende.": [
+    "Nuk ka bio publike ende.",
+    "No public bio yet.",
+    "Noch keine öffentliche Biografie.",
+    "Pas encore de bio publique.",
+    "Nessuna bio pubblica.",
+    "Todavía no hay biografía pública.",
+    "Încă nu există o biografie publică.",
+    "Još nema javne biografije.",
+    "Henüz herkese açık biyografi yok."
+  ],
+  "Karriera": [
+    "Karriera",
+    "Career",
+    "Karriere",
+    "Carrière",
+    "Carriera",
+    "Carrera",
+    "Carieră",
+    "Karijera",
+    "Kariyer"
+  ],
+  "Overview": [
+    "Përmbledhje",
+    "Overview",
+    "Übersicht",
+    "Aperçu",
+    "Panoramica",
+    "Resumen",
+    "Prezentare generală",
+    "Pregled",
+    "Genel bakış"
+  ],
+  "Stats": [
+    "Statistikat",
+    "Stats",
+    "Statistiken",
+    "Statistiques",
+    "Statistiche",
+    "Estadísticas",
+    "Statistici",
+    "Statistika",
+    "İstatistikler"
+  ],
+  "Galerie": [
+    "Galeria",
+    "Gallery",
+    "Galerie",
+    "Galerie",
+    "Galleria",
+    "Galería",
+    "Galerie",
+    "Galerija",
+    "Galeri"
+  ],
+  "Mediat e fundit": [
+    "Mediat e fundit",
+    "Recent media",
+    "Neueste Medien",
+    "Médias récents",
+    "Media recenti",
+    "Medios recientes",
+    "Media recente",
+    "Nedavni mediji",
+    "Son medyalar"
+  ],
+  "Ndeshjet e fundit": [
+    "Ndeshjet e fundit",
+    "Recent matches",
+    "Letzte Spiele",
+    "Derniers matchs",
+    "Ultime partite",
+    "Últimos partidos",
+    "Ultimele meciuri",
+    "Posljednje utakmice",
+    "Son maçlar"
+  ],
+  "Shiko profilin e plotë": [
+    "Shiko profilin e plotë",
+    "View full profile",
+    "Vollständiges Profil ansehen",
+    "Voir le profil complet",
+    "Visualizza il profilo completo",
+    "Ver perfil completo",
+    "Vezi profilul complet",
+    "Pogledaj cijeli profil",
+    "Tam profili görüntüle"
+  ],
+  "Provo përsëri": [
+    "Provo përsëri",
+    "Try again",
+    "Erneut versuchen",
+    "Réessayer",
+    "Riprova",
+    "Reintentar",
+    "Încearcă din nou",
+    "Pokušaj ponovno",
+    "Tekrar dene"
+  ]
+});
 const sourcePhraseKeys = Object.fromEntries(Object.keys(phraseRows).map((source) => [source, `phrase:${source}`]));
 const phraseCatalogs = Object.fromEntries(LANGUAGES.map(({ code }, index) => [code,
   Object.fromEntries(Object.entries(phraseRows).map(([source, values]) => [`phrase:${source}`, values[index]])),
