@@ -1046,9 +1046,9 @@ const Profile = () => {
 
       {/* Tabs & Content */}
       <div className="mx-auto mt-6 max-w-7xl">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 gap-6">
           {/* Main Content - Tabs */}
-          <div className="lg:col-span-3">
+          <div className="min-w-0 w-full">
             <div className="xt-card overflow-hidden">
               {/* Tab Navigation */}
               <div className="border-b border-gray-200 dark:border-gray-700">
@@ -1059,7 +1059,7 @@ const Profile = () => {
                   role="tab"
                   aria-selected={activeTab === tab.key}
                   onClick={() => setActiveTab(tab.key)}
-                  className={`min-h-12 whitespace-nowrap border-b-2 px-3 py-3 font-medium transition ${
+                  className={`min-h-12 shrink-0 lg:flex-1 whitespace-nowrap border-b-2 px-3 py-3 font-medium transition ${
                     activeTab === tab.key
                       ? 'xt-profile-tab-active border-[var(--xt-profile-accent)] text-[var(--xt-profile-accent)]'
                       : 'border-transparent text-[var(--xt-color-text-muted)] hover:text-[var(--xt-color-text)]'
@@ -1373,11 +1373,11 @@ const Profile = () => {
                 <div>
                   <h2 className="mb-4 text-lg font-semibold">{t('Sezoni dhe garat')}</h2>
                   {profile.statisticsSource === 'matches' ? (
-                    <p className="mb-3 text-sm text-[var(--xt-color-text-muted)]">{t('Totali i karrierës është te CV. Këtu është ndarja pa e përsëritur atë.')}</p>
+                    <p className="mb-3 text-sm text-[var(--xt-color-text-muted)]">{t('Statistikat e sezonit dhe sipas garës.')}</p>
                   ) : (
                     <p className="xt-empty-state rounded-lg border border-dashed border-[var(--xt-color-border-strong)] px-4 py-8 text-sm">{t('Ende nuk ka statistika nga ndeshjet.')}</p>
                   )}
-                  {profile.statisticsSource === 'matches' && profile.performance?.season && Number(profile.performance.career?.appearances) !== Number(profile.performance.season?.appearances) && (
+                  {profile.statisticsSource === 'matches' && profile.performance?.season && (
                   <div className="mb-6">
                     <h3 className="mb-3 text-base font-semibold">{t('Sezoni aktual')}</h3>
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -1397,10 +1397,7 @@ const Profile = () => {
                     </div>
                   </div>
                   )}
-                  {profile.statisticsSource === 'matches' && Number(profile.performance?.career?.appearances) === Number(profile.performance?.season?.appearances) && (
-                    <p className="mb-4 text-sm text-[var(--xt-color-text-muted)]">{t('Të gjitha ndeshjet e regjistruara janë të sezonit aktual, prandaj totali është vetëm te CV.')}</p>
-                  )}
-                  {Array.isArray(profile.performance?.competitions) && profile.performance.competitions.length > 1 && (
+                  {Array.isArray(profile.performance?.competitions) && profile.performance.competitions.length > 0 && (
                     <div className="mt-6">
                       <h3 className="mb-3 text-base font-semibold">{t('Sipas garës')}</h3>
                       <div className="space-y-2">

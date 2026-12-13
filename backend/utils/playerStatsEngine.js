@@ -88,10 +88,10 @@ function aggregatePlayerStats({ scorers = [], events = [], statRows = [], matche
     scorerGoalsByMatchUser.add(goalKey);
     scorerGoalTotalsByMatchUser.set(goalKey, (scorerGoalTotalsByMatchUser.get(goalKey) || 0) + goals);
     if (row.assistUserId) {
-      const assister = bucket(map, row.assistUserId);
+      const assister = identityBucket(map, { userId: row.assistUserId }, 'assist', index);
       if (assister) {
         assister.assists += 1;
-        const assistKey = `${row.matchId}:${row.assistUserId}`;
+        const assistKey = `${row.matchId}:u:${Number(row.assistUserId)}`;
         assistByMatchUser.add(assistKey);
         assistTotalsByMatchUser.set(assistKey, (assistTotalsByMatchUser.get(assistKey) || 0) + 1);
       }
@@ -184,9 +184,9 @@ function aggregatePlayerStats({ scorers = [], events = [], statRows = [], matche
     for (const ids of [match.lineup?.home, match.lineup?.away]) {
       if (!Array.isArray(ids)) continue;
       for (const userId of ids) {
-        const player = bucket(map, userId);
+        const player = identityBucket(map, { userId }, 'lineup', 0);
         if (!player) continue;
-        const key = `${match.id}:${Number(userId)}`;
+        const key = `${match.id}:u:${Number(userId)}`;
         if (!startedByMatchUser.has(key)) {
           player.starts += 1;
           startedByMatchUser.add(key);

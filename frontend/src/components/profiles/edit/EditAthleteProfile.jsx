@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useLocale } from '../../../contexts/LocaleContext';
-import { clubMembersAPI, profileAPI } from '../../../services/api';
+import { profileAPI } from '../../../services/api';
 import AiGenerateBioButton from '../../ai/AiGenerateBioButton';
 
 const EditAthleteProfile = ({ user, onSave, loading, errors }) => {
@@ -180,27 +180,6 @@ const EditAthleteProfile = ({ user, onSave, loading, errors }) => {
     }
     await onSave(formData);
 
-    if (trimmedClub) {
-      try {
-        // Kërkesë membership (ruan në ClubMembers)
-        await clubMembersAPI.requestMembership({
-          clubId: selectedClubId || undefined,
-          clubName: trimmedClub,
-          position: form.position || undefined,
-          jerseyNumber: form.jerseyNumber || undefined,
-        });
-        // Kërkesë roster (aktivizon notification për klubin)
-        await import('../../../services/api').then(({ API }) =>
-          API.post('/club-roster/request', {
-            clubId: selectedClubId || undefined,
-            position: form.position || undefined,
-            jerseyNumber: form.jerseyNumber || undefined,
-          })
-        );
-      } catch (err) {
-        alert(t('Kërkesa për klubin dështoi. Kontrollo emrin e klubit.'));
-      }
-    }
   };
 
   return (

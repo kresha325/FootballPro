@@ -170,11 +170,26 @@ describe('profile privacy', () => {
     assert.equal(response.privacy, undefined);
   });
 
-  it('lets followers and scouts see followers-only fields, not private ones', () => {
-    assert.equal(canView('followers', { isFollower: true }), true);
-    assert.equal(canView('followers', { isProfessional: true }), true);
-    assert.equal(canView('private', { isProfessional: true }), false);
-    assert.equal(canView('private', { isOwner: true }), true);
+  it('enforces public, followers-only and private visibility regardless of professional role', () => {
+    for (const isProfessional of [false, true]) {
+      for (const isFollower of [false, true]) {
+        for (const isOwner of [false, true]) {
+          const viewer = { isProfessional, isFollower, isOwner };
+          assert.equal(canView('public', viewer), true);
+          assert.equal(canView('followers', viewer), isOwner || isFollower);
+          assert.equal(canView('private', viewer), isOwner);
+        }
+      }
+    }
+  });
+
+  it('redacts followers-only contact and private location for a non-following professional', () => {
+    const response = { city: 'Prishtina', country: 'XK', contact: { instagram: '@player' } };
+    applyProfilePrivacy(response, { isProfessional: true, isFollower: false, isOwner: false },
+      { contact: 'followers', location: 'private' });
+    assert.deepEqual(response.contact, {});
+    assert.equal(response.city, null);
+    assert.equal(response.country, null);
   });
 
   it('rejects a self-assigned verification level', () => {

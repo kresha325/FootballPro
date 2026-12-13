@@ -54,9 +54,12 @@ const EditProfile = ({ user, onClose }) => {
       } else {
         await profileAPI.updateProfile(form);
         if (user.role === 'athlete') {
-          const oldClubId = user.clubId || user.club || '';
-          const newClubId = form.get('clubId') || form.get('club') || '';
-          if (newClubId && newClubId !== oldClubId) {
+          const oldClubId = String(user.clubId || '');
+          const newClubId = String(form.get('clubId') || '');
+          const oldName = String(user.club || '').trim().toLowerCase();
+          const newName = String(form.get('club') || '').trim().toLowerCase();
+          const changed = oldClubId && newClubId ? oldClubId !== newClubId : oldName !== newName;
+          if ((newClubId || newName) && changed) {
             try {
               await clubMembersAPI.requestMembership({
                 clubId: form.get('clubId') || undefined,

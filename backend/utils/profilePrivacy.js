@@ -80,7 +80,7 @@ function canView(level, { isOwner = false, isFollower = false, isProfessional = 
   if (isOwner) return true;
   const vis = normalizeLevel(level, 'private');
   if (vis === 'public') return true;
-  if (vis === 'followers') return Boolean(isFollower || isProfessional);
+  if (vis === 'followers') return Boolean(isFollower);
   return false;
 }
 
@@ -115,6 +115,7 @@ function applyProfilePrivacy(response, viewer, privacyInput) {
 
   if (!canView(privacy.location, viewer)) {
     response.city = null;
+    response.country = null;
   }
 
   if (!canView(privacy.career, viewer)) {
