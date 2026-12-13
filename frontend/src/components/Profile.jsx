@@ -441,7 +441,7 @@ const Profile = () => {
             setTournamentSummary({ tournaments: [], totals: null });
           }
           setClubTournamentEntries([]);
-        } else if (String(res.data?.role || '').toLowerCase() === 'club') {
+        } else if (['club', 'coach', 'trajner'].includes(String(res.data?.role || '').toLowerCase())) {
           try {
             const entriesRes = await profileAPI.getClubTournamentEntries(id);
             setClubTournamentEntries(Array.isArray(entriesRes.data?.entries) ? entriesRes.data.entries : []);
@@ -629,7 +629,8 @@ const Profile = () => {
   if (isAthlete) {
     tabs.push({ key: 'stats', label: 'Performanca' }, { key: 'tournaments', label: 'Turnet' });
   }
-  if (isClub) tabs.push({ key: 'club-tournaments', label: 'Turnet e klubit' });
+  const showClubTournaments = isClub || ['coach', 'trajner'].includes(String(profile?.role || '').toLowerCase());
+  if (showClubTournaments) tabs.push({ key: 'club-tournaments', label: 'Turnet' });
   tabs.push(
     { key: 'gallery', label: 'Foto' },
     { key: 'videos', label: 'Video' },
@@ -1217,7 +1218,7 @@ const Profile = () => {
               />
             )}
 
-            {activeTab === 'club-tournaments' && isClub && (
+            {activeTab === 'club-tournaments' && showClubTournaments && (
               <div className="space-y-3">
                 <h2 className="text-xl font-bold">{t('Statistikat e turneve të klubit')}</h2>
                 {clubTournamentEntries.length ? clubTournamentEntries.map((entry) => (
