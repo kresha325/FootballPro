@@ -1,3 +1,4 @@
+import { useLocale } from '../context/LocaleContext';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, Linking, StyleSheet, Text, TouchableOpacity, View } from '../theme/nativeComponents';
 import { ResizeMode } from 'expo-av';
@@ -11,6 +12,7 @@ import NativeLiveViewer from '../livekit/NativeLiveViewer';
 import { ensureLiveKitNative } from '../livekit/register';
 
 export default function LiveViewerScreen({ route, navigation }) {
+  const { t } = useLocale();
   const streamId = route?.params?.streamId;
   const fromBroadcast = !!route?.params?.fromBroadcast;
   const { token } = useAuth();
@@ -138,7 +140,7 @@ export default function LiveViewerScreen({ route, navigation }) {
       <View style={styles.centered}>
         <Text style={styles.errorText}>{error}</Text>
         <TouchableOpacity style={styles.btn} onPress={() => navigation.goBack()}>
-          <Text style={styles.btnText}>Kthehu</Text>
+          <Text style={styles.btnText}>{t("Kthehu")}</Text>
         </TouchableOpacity>
       </View>
     );
@@ -206,7 +208,7 @@ export default function LiveViewerScreen({ route, navigation }) {
               if (url) Linking.openURL(url).catch(() => {});
             }}
           >
-            <Text style={styles.ytLinkText}>Hap në YouTube</Text>
+            <Text style={styles.ytLinkText}>{t("Hap në YouTube")}</Text>
           </TouchableOpacity>
         ) : null}
       </View>
@@ -247,7 +249,7 @@ export default function LiveViewerScreen({ route, navigation }) {
               if (url) Linking.openURL(url).catch(() => {});
             }}
           >
-            <Text style={styles.ytLinkText}>Hap në YouTube</Text>
+            <Text style={styles.ytLinkText}>{t("Hap në YouTube")}</Text>
           </TouchableOpacity>
         ) : null}
       </View>
@@ -256,7 +258,7 @@ export default function LiveViewerScreen({ route, navigation }) {
 
   return (
     <View style={styles.centered}>
-      <Text style={styles.errorText}>Nuk u hap player-i.</Text>
+      <Text style={styles.errorText}>{t("Nuk u hap player-i.")}</Text>
     </View>
   );
 }
