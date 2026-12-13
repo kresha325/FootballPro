@@ -15,6 +15,7 @@ const Profile = sequelize.define('Profile', {
       key: 'id',
     },
   },
+  trainingSchedule: { type: DataTypes.JSONB, allowNull: false, defaultValue: [] },
   bio: DataTypes.TEXT,
   city: DataTypes.STRING,
   country: DataTypes.STRING,
