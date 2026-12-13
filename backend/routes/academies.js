@@ -62,13 +62,15 @@ router.get('/:clubId', async (req,res,next) => {
     const club = await User.findOne({where:{id,role:'club',adminVerified:true,bannedAt:null,deletedAt:null},attributes:['id']});
     if (!club) return res.status(404).json({msg:'Academy not found'});
     const profile = await Profile.findOne({where:{userId:id},attributes:['club','founded','trainingSchedule','clubLogo','profilePhoto','bio','coverPhoto','city']});
-    const staff = await ClubStaff.findAll({where:{clubId:id,status:'active',leftAt:null,[Op.or]:[{joinedAt:null},{joinedAt:{[Op.lte]:new Date()}}]},attributes:['staffRole','teamType','contractUntil'],include:[{model:User,as:'staff',required:true,where:{role:'coach',bannedAt:null,deletedAt:null},attributes:['firstName','lastName']}]});
+    const staff = await ClubStaff.findAll({where:{clubId:id,status:'active',leftAt:null,[Op.or]:[{joinedAt:null},{joinedAt:{[Op.lte]:new Date()}}]},attributes:['staffRole','teamType','contractUntil'],include:[{model:User,as:'staff',required:true,where:{role:'coach',bannedAt:null,deletedAt:null},attributes:['id','firstName','lastName']}]});
+    const coachProfiles = await Profile.findAll({where:{userId:staff.map(s=>s.staff.id)},attributes:['userId','profilePhoto','privacy']});
+    const coachPhotos = new Map(coachProfiles.map(p=>[p.userId,p.privacy?.gallery==='private'||p.privacy?.gallery==='followers'?null:p.profilePhoto]));
     const coaches = staff.filter(s=>{
       const expiry=String(s.contractUntil||'').trim();
       if (!expiry || expiry.toLowerCase()==='vazhdon') return true;
       const date=new Date(/^\d{4}-\d{2}-\d{2}$/.test(expiry)?expiry+'T23:59:59.999Z':expiry);
       return Number.isFinite(date.getTime()) && date>=new Date();
-    }).map(s=>({name:[s.staff.firstName,s.staff.lastName].filter(Boolean).join(' '),role:s.staffRole,category:s.teamType})).filter(s=>s.name);
+    }).map(s=>({id:s.staff.id,photo:coachPhotos.get(s.staff.id)||null,name:[s.staff.firstName,s.staff.lastName].filter(Boolean).join(' '),role:s.staffRole,category:s.teamType})).filter(s=>s.name);
     const members=await ClubMember.findAll({where:{clubId:id,status:'approved',...activeDates()},attributes:['competitionCategory','teamType','squadGroup']});
     const groups=[...new Map(members.filter(m=>/^u\d+$/i.test(m.competitionCategory||m.teamType)||/^senior$/i.test(m.competitionCategory||'')).map(m=>{const category=categoryOf(m.competitionCategory||m.teamType),subgroup=m.squadGroup||'';return [category+':'+subgroup,{category,subgroup}]})).values()];
     res.set('Cache-Control','no-store');
