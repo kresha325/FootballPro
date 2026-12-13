@@ -146,7 +146,7 @@ function withTheme(Component, options = {}) {
     if (options.ensureReadableText) {
       const flat = ReactNative.StyleSheet.flatten(nextProps.style) || {};
       if (flat.color == null) nextProps.style = [nextProps.style, { color: colors.text }];
-      if (nextProps.placeholderTextColor == null) nextProps.placeholderTextColor = colors.muted;
+      if (options.defaultPlaceholder && nextProps.placeholderTextColor == null) nextProps.placeholderTextColor = colors.muted;
     }
     return <Component {...nextProps} />;
   });
@@ -155,10 +155,11 @@ function withTheme(Component, options = {}) {
 }
 
 export const View = withTheme(ReactNative.View);
-export const Text = withTheme(ReactNative.Text, { colorProps: ['selectionColor'] });
+export const Text = withTheme(ReactNative.Text, { colorProps: ['selectionColor'], ensureReadableText: true });
 export const TextInput = withTheme(ReactNative.TextInput, {
   colorProps: ['placeholderTextColor', 'selectionColor', 'cursorColor', 'underlineColorAndroid'],
   ensureReadableText: true,
+  defaultPlaceholder: true,
 });
 export const TouchableOpacity = withTheme(ReactNative.TouchableOpacity);
 export const TouchableHighlight = withTheme(ReactNative.TouchableHighlight);
@@ -182,7 +183,7 @@ export const Switch = withTheme(ReactNative.Switch, { trackColor: true, thumbCol
 export const Animated = new Proxy(ReactNative.Animated, {
   get(target, key) {
     if (key === 'View') return withTheme(target.View);
-    if (key === 'Text') return withTheme(target.Text);
+    if (key === 'Text') return withTheme(target.Text, { ensureReadableText: true });
     if (key === 'ScrollView') return withTheme(target.ScrollView, { contentContainer: true });
     return Reflect.get(target, key);
   },
