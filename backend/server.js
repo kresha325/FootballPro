@@ -143,7 +143,12 @@ const corsOptions = {
   optionsSuccessStatus: 200,
 };
 
-app.use(cors(corsOptions));
+app.use((req,res,next) => {
+  if (req.method === 'GET' && /^\/api\/academies\/\d+\/?$/.test(req.path) && req.headers.origin === 'https://kresha325.github.io') {
+    return cors({origin:'https://kresha325.github.io',credentials:false,methods:['GET']})(req,res,next);
+  }
+  return cors(corsOptions)(req,res,next);
+});
 app.options('*', cors(corsOptions));
 
 if (process.env.NODE_ENV !== 'test') {
