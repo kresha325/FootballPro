@@ -29,7 +29,9 @@ function Bars({ points, colors }) {
     <View style={styles.bars}>
       {points.slice(-10).map((point) => (
         <View key={String(point.matchId || point.month)} style={styles.barCol}>
+          <Text style={{ color: colors.text, textAlign: 'center', fontSize: 11 }}>{Number(point.goals) || 0}</Text>
           <View style={[styles.bar, { height: Math.max(6, Math.round(((Number(point.goals) || 0) / max) * 72)), backgroundColor: colors.primary }]} />
+          <Text style={{ color: colors.muted, textAlign: 'center', fontSize: 10 }}>{point.date ? String(point.date).slice(5, 10) : ''}</Text>
         </View>
       ))}
     </View>
@@ -61,8 +63,8 @@ export default function PerformanceScreen() {
   }, [load]);
 
   const player = data?.player;
-  const career = player?.career;
-  const form = player?.form?.last5;
+  const career = loading || error ? null : range === 'career' ? player?.career : player?.window;
+  const form = loading || error ? null : player?.form?.last5;
 
   return (
     <ScrollView
@@ -87,7 +89,7 @@ export default function PerformanceScreen() {
       {career ? (
         <View style={styles.grid}>
           <Tile label="Ndeshje" value={career.appearances} colors={colors} />
-          <Tile label="Minuta" value={career.minutes} colors={colors} />
+          <Tile label="Minuta" value={career.minutes === 0 && career.appearances > 0 ? null : career.minutes} colors={colors} />
           <Tile label="Gola" value={career.goals} colors={colors} />
           <Tile label="Asiste" value={career.assists} colors={colors} />
           <Tile label="Fitore" value={career.wins} colors={colors} />
@@ -97,7 +99,7 @@ export default function PerformanceScreen() {
       {form ? (
         <Text style={{ color: colors.text }}>5 ndeshjet e fundit: {form.goals} gola, {form.assists} asiste, rating {form.rating ?? '—'}</Text>
       ) : null}
-      {player?.trends ? (
+      {!loading && !error && player?.trends ? (
         <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[styles.section, { color: colors.text }]}>Gola në kohë</Text>
           <Bars points={player.trends.points} colors={colors} />
@@ -120,19 +122,25 @@ export default function PerformanceScreen() {
         </View>
       ) : null}
       {data?.marketplace?.orders ? (
+        <>
+        <Text style={[styles.section, { color: colors.text }]}>Tregu</Text>
         <View style={styles.grid}>
           <Tile label="Porosi" value={data.marketplace.orders.orders} colors={colors} />
           <Tile label="Shitje" value={data.marketplace.orders.sales} colors={colors} />
           <Tile label="Bruto" value={data.marketplace.orders.grossRevenue} colors={colors} />
           <Tile label="Neto" value={data.marketplace.orders.netRevenue} colors={colors} />
         </View>
+        </>
       ) : null}
       {data?.wallet ? (
+        <>
+        <Text style={[styles.section, { color: colors.text }]}>Portofoli</Text>
         <View style={styles.grid}>
           <Tile label="Balanca" value={data.wallet.balance} colors={colors} />
           <Tile label="Blerë" value={data.wallet.activity?.purchased} colors={colors} />
           <Tile label="Shpenzuar" value={data.wallet.activity?.spent} colors={colors} />
         </View>
+        </>
       ) : null}
     </ScrollView>
   );
@@ -149,7 +157,7 @@ const styles = StyleSheet.create({
   label: { marginTop: 4, fontSize: 12 },
   card: { borderWidth: 1, borderRadius: 12, padding: 12 },
   section: { fontWeight: '700', marginBottom: 8 },
-  bars: { flexDirection: 'row', alignItems: 'flex-end', height: 80, gap: 4 },
+  bars: { flexDirection: 'row', alignItems: 'flex-end', minHeight: 110, gap: 4 },
   barCol: { flex: 1, justifyContent: 'flex-end' },
   bar: { borderRadius: 4 },
 });
