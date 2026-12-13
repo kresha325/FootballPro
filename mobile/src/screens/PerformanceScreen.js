@@ -1,3 +1,4 @@
+import { useLocale } from '../context/LocaleContext';
 import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, TouchableOpacity, View } from '../theme/nativeComponents';
 import { extractErrorMessage, performanceAnalyticsRequest } from '../api/client';
@@ -21,8 +22,9 @@ function Tile({ label, value, colors }) {
 }
 
 function Bars({ points, colors }) {
+  const { t } = useLocale();
   if (!points || points.length < 2) {
-    return <Text style={{ color: colors.muted }}>Duhet të paktën dy ndeshje për trendin.</Text>;
+    return <Text style={{ color: colors.muted }}>{t("Duhet të paktën dy ndeshje për trendin.")}</Text>;
   }
   const max = Math.max(...points.map((point) => Number(point.goals) || 0), 1);
   return (
@@ -39,6 +41,7 @@ function Bars({ points, colors }) {
 }
 
 export default function PerformanceScreen() {
+  const { t } = useLocale();
   const { colors } = useTheme();
   const [range, setRange] = useState('30d');
   const [data, setData] = useState(null);
@@ -72,7 +75,7 @@ export default function PerformanceScreen() {
       contentContainerStyle={styles.page}
       refreshControl={<RefreshControl refreshing={loading} onRefresh={load} />}
     >
-      <Text style={[styles.title, { color: colors.text }]}>Performanca</Text>
+      <Text style={[styles.title, { color: colors.text }]}>{t("Performanca")}</Text>
       <View style={styles.ranges}>
         {RANGES.map((item) => (
           <TouchableOpacity key={item.id} onPress={() => setRange(item.id)} style={[styles.range, { backgroundColor: range === item.id ? colors.primary : colors.card }]}>
@@ -84,7 +87,7 @@ export default function PerformanceScreen() {
       {error ? <Text style={{ color: colors.danger || '#B91C1C' }}>{error}</Text> : null}
 
       {player && !player.hasOfficial ? (
-        <Text style={{ color: colors.muted }}>Nuk ka ndeshje zyrtare. Statistikat vijnë vetëm nga ndeshjet.</Text>
+        <Text style={{ color: colors.muted }}>{t("Nuk ka ndeshje zyrtare. Statistikat vijnë vetëm nga ndeshjet.")}</Text>
       ) : null}
       {career ? (
         <View style={styles.grid}>
@@ -101,7 +104,7 @@ export default function PerformanceScreen() {
       ) : null}
       {!loading && !error && player?.trends ? (
         <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-          <Text style={[styles.section, { color: colors.text }]}>Gola në kohë</Text>
+          <Text style={[styles.section, { color: colors.text }]}>{t("Gola në kohë")}</Text>
           <Bars points={player.trends.points} colors={colors} />
         </View>
       ) : null}
@@ -123,7 +126,7 @@ export default function PerformanceScreen() {
       ) : null}
       {data?.marketplace?.orders ? (
         <>
-        <Text style={[styles.section, { color: colors.text }]}>Tregu</Text>
+        <Text style={[styles.section, { color: colors.text }]}>{t("Tregu")}</Text>
         <View style={styles.grid}>
           <Tile label="Porosi" value={data.marketplace.orders.orders} colors={colors} />
           <Tile label="Shitje" value={data.marketplace.orders.sales} colors={colors} />
@@ -134,7 +137,7 @@ export default function PerformanceScreen() {
       ) : null}
       {data?.wallet ? (
         <>
-        <Text style={[styles.section, { color: colors.text }]}>Portofoli</Text>
+        <Text style={[styles.section, { color: colors.text }]}>{t("Portofoli")}</Text>
         <View style={styles.grid}>
           <Tile label="Balanca" value={data.wallet.balance} colors={colors} />
           <Tile label="Blerë" value={data.wallet.activity?.purchased} colors={colors} />
