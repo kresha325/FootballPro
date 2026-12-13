@@ -2306,6 +2306,195 @@ Object.assign(phraseRows, {
     "Tekrar dene"
   ]
 });
+Object.assign(phraseRows, {
+  "Statistikat": [
+    "Statistikat",
+    "Statistics",
+    "Statistiken",
+    "Statistiques",
+    "Statistiche",
+    "Estadísticas",
+    "Statistici",
+    "Statistika",
+    "İstatistikler"
+  ],
+  "Matches": [
+    "Ndeshjet",
+    "Matches",
+    "Spiele",
+    "Matchs",
+    "Partite",
+    "Partidos",
+    "Meciuri",
+    "Utakmice",
+    "Maçlar"
+  ],
+  "Goals": [
+    "Golat",
+    "Goals",
+    "Tore",
+    "Buts",
+    "Gol",
+    "Goles",
+    "Goluri",
+    "Golovi",
+    "Goller"
+  ],
+  "të përfunduara": [
+    "të përfunduara",
+    "completed",
+    "abgeschlossen",
+    "terminés",
+    "concluse",
+    "finalizados",
+    "finalizate",
+    "završene",
+    "tamamlandı"
+  ],
+  "në turne": [
+    "në turne",
+    "in tournament",
+    "im Turnier",
+    "dans le tournoi",
+    "nel torneo",
+    "en el torneo",
+    "în turneu",
+    "na turniru",
+    "turnuvada"
+  ],
+  "Golashënuesi kryesor": [
+    "Golashënuesi kryesor",
+    "Top scorer",
+    "Toptorschütze",
+    "Meilleur buteur",
+    "Capocannoniere",
+    "Máximo goleador",
+    "Golgheter",
+    "Najbolji strijelac",
+    "Gol kralı"
+  ],
+  "Kryesuesi i pikëve": [
+    "Kryesuesi i pikëve",
+    "Points leader",
+    "Punkteführer",
+    "Leader aux points",
+    "Leader per punti",
+    "Líder en puntos",
+    "Lider la puncte",
+    "Vodeći po bodovima",
+    "Puan lideri"
+  ],
+  "Rezultatet e fundit": [
+    "Rezultatet e fundit",
+    "Recent results",
+    "Letzte Ergebnisse",
+    "Derniers résultats",
+    "Ultimi risultati",
+    "Últimos resultados",
+    "Ultimele rezultate",
+    "Posljednji rezultati",
+    "Son sonuçlar"
+  ],
+  "Krijuesi": [
+    "Krijuesi",
+    "Creator",
+    "Ersteller",
+    "Créateur",
+    "Creatore",
+    "Creador",
+    "Creator",
+    "Kreator",
+    "Oluşturan"
+  ],
+  "Bashkohu": [
+    "Bashkohu",
+    "Join",
+    "Beitreten",
+    "Rejoindre",
+    "Partecipa",
+    "Unirse",
+    "Alătură-te",
+    "Pridruži se",
+    "Katıl"
+  ],
+  "Dil": [
+    "Dil",
+    "Leave",
+    "Verlassen",
+    "Quitter",
+    "Esci",
+    "Salir",
+    "Părăsește",
+    "Napusti",
+    "Ayrıl"
+  ],
+  "Nis turneun": [
+    "Nis turneun",
+    "Start tournament",
+    "Turnier starten",
+    "Lancer le tournoi",
+    "Avvia torneo",
+    "Iniciar torneo",
+    "Pornește turneul",
+    "Pokreni turnir",
+    "Turnuvayı başlat"
+  ],
+  "Prano": [
+    "Prano",
+    "Accept",
+    "Annehmen",
+    "Accepter",
+    "Accetta",
+    "Aceptar",
+    "Acceptă",
+    "Prihvati",
+    "Kabul et"
+  ],
+  "Refuzo": [
+    "Refuzo",
+    "Reject",
+    "Ablehnen",
+    "Refuser",
+    "Rifiuta",
+    "Rechazar",
+    "Respinge",
+    "Odbij",
+    "Reddet"
+  ],
+  "Shto ndeshje": [
+    "Shto ndeshje",
+    "Add match",
+    "Spiel hinzufügen",
+    "Ajouter un match",
+    "Aggiungi partita",
+    "Añadir partido",
+    "Adaugă meci",
+    "Dodaj utakmicu",
+    "Maç ekle"
+  ],
+  "Ruaj rezultatin": [
+    "Ruaj rezultatin",
+    "Save result",
+    "Ergebnis speichern",
+    "Enregistrer le résultat",
+    "Salva risultato",
+    "Guardar resultado",
+    "Salvează rezultatul",
+    "Spremi rezultat",
+    "Sonucu kaydet"
+  ],
+  "Ruaj statistikat": [
+    "Ruaj statistikat",
+    "Save statistics",
+    "Statistiken speichern",
+    "Enregistrer les statistiques",
+    "Salva statistiche",
+    "Guardar estadísticas",
+    "Salvează statisticile",
+    "Spremi statistiku",
+    "İstatistikleri kaydet"
+  ]
+});
 const sourcePhraseKeys = Object.fromEntries(Object.keys(phraseRows).map((source) => [source, `phrase:${source}`]));
 const phraseCatalogs = Object.fromEntries(LANGUAGES.map(({ code }, index) => [code,
   Object.fromEntries(Object.entries(phraseRows).map(([source, values]) => [`phrase:${source}`, values[index]])),
