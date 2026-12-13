@@ -362,7 +362,18 @@ async function getClubTournamentEntries(req, res) {
       ],
       order: [['updatedAt', 'DESC']],
     });
-    return res.json({ entries });
+    const participants = await db.TournamentParticipant.findAll({
+      where: { userId: clubId, status: 'accepted' },
+      include: [{ model: db.Tournament, attributes: ['id', 'name', 'season', 'category', 'status'], required: true }],
+    });
+    const linkedIds = new Set(entries.map(entry => Number(entry.tournamentId)));
+    const additional = participants.filter(row => !linkedIds.has(Number(row.tournamentId))).map(row => ({
+      id: 'participant-' + row.id, tournamentId: row.tournamentId, clubUserId: clubId,
+      Tournament: row.Tournament, groupName: row.groupName, points: row.points,
+      wins: row.wins, draws: row.draws, losses: row.losses, goalsFor: row.goalsFor,
+      goalsAgainst: row.goalsAgainst, played: Number(row.wins || 0) + Number(row.draws || 0) + Number(row.losses || 0),
+    }));
+    return res.json({ entries: [...entries, ...additional] });
   } catch (err) {
     console.error('getClubTournamentEntries:', err);
     return res.status(500).json({ msg: 'Statistikat e turneve nuk mund të ngarkoheshin.' });
