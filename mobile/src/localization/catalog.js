@@ -2495,6 +2495,162 @@ Object.assign(phraseRows, {
     "İstatistikleri kaydet"
   ]
 });
+Object.assign(phraseRows, {
+  "Ndeshja": [
+    "Ndeshja",
+    "Match",
+    "Spiel",
+    "Match",
+    "Partita",
+    "Partido",
+    "Meci",
+    "Utakmica",
+    "Maç"
+  ],
+  "Rezultati zyrtar": [
+    "Rezultati zyrtar",
+    "Official result",
+    "Offizielles Ergebnis",
+    "Résultat officiel",
+    "Risultato ufficiale",
+    "Resultado oficial",
+    "Rezultat oficial",
+    "Službeni rezultat",
+    "Resmî sonuç"
+  ],
+  "Orari dhe vendi": [
+    "Orari dhe vendi",
+    "Schedule and venue",
+    "Spielzeit und Spielort",
+    "Horaire et lieu",
+    "Orario e luogo",
+    "Horario y lugar",
+    "Program și loc",
+    "Termin i mjesto",
+    "Saat ve yer"
+  ],
+  "Ruaj orarin": [
+    "Ruaj orarin",
+    "Save schedule",
+    "Spielplan speichern",
+    "Enregistrer l’horaire",
+    "Salva orario",
+    "Guardar horario",
+    "Salvează programul",
+    "Spremi termin",
+    "Programı kaydet"
+  ],
+  "Fshi ndeshjen": [
+    "Fshi ndeshjen",
+    "Delete match",
+    "Spiel löschen",
+    "Supprimer le match",
+    "Elimina partita",
+    "Eliminar partido",
+    "Șterge meciul",
+    "Izbriši utakmicu",
+    "Maçı sil"
+  ],
+  "Fut rezultatin": [
+    "Fut rezultatin",
+    "Enter result",
+    "Ergebnis eingeben",
+    "Saisir le résultat",
+    "Inserisci risultato",
+    "Introducir resultado",
+    "Introdu rezultatul",
+    "Unesi rezultat",
+    "Sonucu gir"
+  ],
+  "Ekipi": [
+    "Ekipi",
+    "Team",
+    "Mannschaft",
+    "Équipe",
+    "Squadra",
+    "Equipo",
+    "Echipă",
+    "Momčad",
+    "Takım"
+  ],
+  "Golashënuesi": [
+    "Golashënuesi",
+    "Scorer",
+    "Torschütze",
+    "Buteur",
+    "Marcatore",
+    "Goleador",
+    "Marcator",
+    "Strijelac",
+    "Gol atan oyuncu"
+  ],
+  "Asist (opsional)": [
+    "Asist (opsional)",
+    "Assist (optional)",
+    "Vorlage (optional)",
+    "Passe décisive (facultatif)",
+    "Assist (facoltativo)",
+    "Asistencia (opcional)",
+    "Pasă decisivă (opțional)",
+    "Asistencija (neobavezno)",
+    "Asist (isteğe bağlı)"
+  ],
+  "Hiq lojtarin": [
+    "Hiq lojtarin",
+    "Remove player",
+    "Spieler entfernen",
+    "Retirer le joueur",
+    "Rimuovi giocatore",
+    "Quitar jugador",
+    "Elimină jucătorul",
+    "Ukloni igrača",
+    "Oyuncuyu kaldır"
+  ],
+  "Krijo ndeshjen": [
+    "Krijo ndeshjen",
+    "Create match",
+    "Spiel erstellen",
+    "Créer le match",
+    "Crea partita",
+    "Crear partido",
+    "Creează meciul",
+    "Kreiraj utakmicu",
+    "Maç oluştur"
+  ],
+  "Statistikat e lojtarëve": [
+    "Statistikat e lojtarëve",
+    "Player statistics",
+    "Spielerstatistiken",
+    "Statistiques des joueurs",
+    "Statistiche dei giocatori",
+    "Estadísticas de jugadores",
+    "Statisticile jucătorilor",
+    "Statistika igrača",
+    "Oyuncu istatistikleri"
+  ],
+  "Zgjidh Vendas ose Mysafir.": [
+    "Zgjidh Vendas ose Mysafir.",
+    "Select Home or Away.",
+    "Heim oder Gast auswählen.",
+    "Choisissez domicile ou extérieur.",
+    "Seleziona casa o trasferta.",
+    "Selecciona local o visitante.",
+    "Selectează gazdă sau oaspete.",
+    "Odaberi domaćina ili gosta.",
+    "Ev sahibi veya deplasman seçin."
+  ],
+  "Nuk ka ndeshje të planifikuara.": [
+    "Nuk ka ndeshje të planifikuara.",
+    "No scheduled matches.",
+    "Keine geplanten Spiele.",
+    "Aucun match prévu.",
+    "Nessuna partita programmata.",
+    "No hay partidos programados.",
+    "Nu există meciuri programate.",
+    "Nema zakazanih utakmica.",
+    "Planlanmış maç yok."
+  ]
+});
 const sourcePhraseKeys = Object.fromEntries(Object.keys(phraseRows).map((source) => [source, `phrase:${source}`]));
 const phraseCatalogs = Object.fromEntries(LANGUAGES.map(({ code }, index) => [code,
   Object.fromEntries(Object.entries(phraseRows).map(([source, values]) => [`phrase:${source}`, values[index]])),
