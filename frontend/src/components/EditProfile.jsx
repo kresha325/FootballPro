@@ -5,6 +5,7 @@ import EditAthleteProfile from './profiles/edit/EditAthleteProfile';
 import EditCoachProfile from './profiles/edit/EditCoachProfile';
 import EditLigaProfile from './profiles/edit/EditLigaProfile';
 import EditFederationProfile from './profiles/edit/EditFederationProfile';
+import AcademyScheduleEditor from './AcademyScheduleEditor';
 import EditClubProfile from './profiles/edit/EditClubProfile';
 import EditBusinessProfile from './profiles/edit/EditBusinessProfile';
 import EditManagerProfile from './profiles/edit/EditManagerProfile';
@@ -96,6 +97,7 @@ const EditProfile = ({ user, onClose }) => {
         {user.role === 'federation' && (
           <EditFederationProfile user={user} onSave={handleSave} loading={loading} errors={errors} />
         )}
+        {user.role === 'club' && <AcademyScheduleEditor />}
         {user.role === 'club' && (
           <EditClubProfile user={user} onSave={handleSave} loading={loading} errors={errors} />
         )}
