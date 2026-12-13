@@ -2,6 +2,7 @@ const crypto = require('crypto');
 const User = require('../models/User');
 const GuardianConsent = require('../models/GuardianConsent');
 const GuardianConsentEvent = require('../models/GuardianConsentEvent');
+const Profile = require('../models/Profile');
 const ClubMember = require('../models/ClubMember');
 const sequelize = require('../config/database');
 const { createRawToken, hashToken: tokenHash, isUnexpired: isFutureDate } = require('../utils/guardianConsentSecurity');
@@ -83,7 +84,13 @@ function shellHtml({ title, body }) {
 </head><body><div class="card">${body}</div></body></html>`;
 }
 
-function confirmPageHtml({ token, athleteName, error }) {
+async function websiteClubs(userId, transaction) {
+  const memberships=await ClubMember.findAll({where:{athleteId:userId,leftAt:null,[Op.or]:[{status:'approved'},{status:'pending',creationSource:'club_managed_registration'}]},transaction});
+  const ids=[...new Set(memberships.filter(m=>!m.joinedAt||new Date(m.joinedAt)<=new Date()).map(m=>m.clubId))];
+  const clubs=await User.findAll({where:{id:ids,role:'club',adminVerified:true,bannedAt:null,deletedAt:null},attributes:['id'],transaction});
+  return Profile.findAll({where:{userId:clubs.map(c=>c.id)},attributes:['userId','club'],transaction});
+}
+function confirmPageHtml({ token, athleteName, error, clubs=[] }) {
   if (error) {
     return shellHtml({
       title: 'X TALENTI — Verifikim',
@@ -113,6 +120,7 @@ function confirmPageHtml({ token, athleteName, error }) {
     <option value="">Zgjidh</option><option value="parent">Prind</option><option value="legal_guardian">Kujdestar ligjor</option>
   </select>
   <label class="muted"><input type="checkbox" name="attestGuardian" value="yes" required/> Konfirmoj se jam prind/kujdestar ligjor, se kontrolloj këtë email dhe autorizoj përpunimin e të dhënave të nevojshme për llogarinë sportive të të miturit, turnet dhe masat e sigurisë.</label>
+  ${clubs.map(c=>`<p><label><input type="checkbox" name="websiteClubIds" value="${Number(c.userId)}"/> Autorizoj gjithashtu publikimin në internet, në website-in zyrtar të klubit <strong>${escapeHtml(c.club)}</strong>, të emrit, mbiemrit dhe kategorisë sportive të fëmijës. Ky pëlqim është opsional dhe mund të tërhiqet.</label></p>`).join('')}
   <p class="muted">Vetëm hapja e emailit nuk jep pëlqim. Duhet të plotësosh këtë deklarim dhe të shtypësh butonin.</p>
     <button type="submit">Konfirmo si prind</button>
   </form>`,
@@ -488,7 +496,7 @@ exports.parentConfirmPage = async (req, res) => {
         channel: details.channel,
       }));
     }
-    return res.send(confirmPageHtml({ token, athleteName }));
+    return res.send(confirmPageHtml({ token, athleteName, clubs: await websiteClubs(user.id) }));
   } catch {
     console.error('Parent confirmation page failed');
     return res.status(500).send(confirmPageHtml({ error: 'Gabim serveri.' }));
@@ -556,6 +564,12 @@ exports.parentConfirm = async (req, res) => {
           String(lockedUser.parentEmail || '').trim().toLowerCase() !== String(consent.guardianEmail || '').trim().toLowerCase() ||
           !await validateCommunicationRequest({ athlete: lockedUser, adult, scope: communicationScope, transaction })) return false;
       }
+      if (!communication) {
+        const raw=req.body?.websiteClubIds;
+        const selected=new Set((Array.isArray(raw)?raw:raw?[raw]:[]).map(Number));
+        const clubs=await websiteClubs(lockedUser.id,transaction);
+        consent.consentScope=[...CONSENT_SCOPE,...clubs.filter(c=>selected.has(c.userId)).map(c=>({purpose:'club_website_publication',clubId:c.userId,publishName:true,publishCategory:true}))];
+      }
       consent.guardianName = guardianName;
       consent.relationship = relationship;
       consent.verificationMethod = 'guardian_email_attestation';
@@ -576,7 +590,7 @@ exports.parentConfirm = async (req, res) => {
         eventType: communication ? 'communication_consent_approved' : 'account_consent_approved',
         metadata: communication
           ? { adultUserId: Number(communicationScope?.adultUserId), clubId: Number(communicationScope?.clubId) || null, channel: communicationScope?.channels?.[0], expiresAt: consent.consentExpiresAt.toISOString() }
-          : { policyVersion: consent.policyVersion },
+          : { policyVersion: consent.policyVersion, websitePublication: consent.consentScope.filter(s=>s?.purpose==='club_website_publication') },
         eventAt: now,
       }, { transaction });
       if (communication) return { user: lockedUser, communication: true, scope: communicationScope };
