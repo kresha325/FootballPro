@@ -293,6 +293,40 @@ exports.createTournament = async (req, res) => {
   }
 };
 
+
+async function notifyCompetitionUpdate(tournamentId, title, event) {
+  try {
+    const tournament = await Tournament.findByPk(tournamentId);
+    if (!tournament) return;
+    const participants = await TournamentParticipant.findAll({ where: { tournamentId, status: 'accepted' }, attributes: ['userId'] });
+    const ids = new Set(participants.map(row => Number(row.userId)));
+    const category = String(tournament.category || '').toLowerCase();
+    const teamType = /^u(9|11|13|15|17|19|21|23)$/.test(category) ? category : category === 'senior' ? 'first_team' : null;
+    if (teamType && ids.size) {
+      const ClubStaff = require('../models/ClubStaff');
+      const assignments = await ClubStaff.findAll({
+        where: { clubId: { [Op.in]: [...ids] }, status: 'active', leftAt: null, teamType },
+        include: [{ model: User, as: 'staff', required: true, attributes: ['id'], where: { role: 'coach', bannedAt: null, deletedAt: null } }],
+      });
+      for (const row of assignments) {
+        const expiry = String(row.contractUntil || '').trim();
+        if (expiry && expiry.toLowerCase() !== 'vazhdon') {
+          const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(expiry) ? expiry + 'T23:59:59.999Z' : expiry);
+          if (!Number.isFinite(date.getTime()) || date < new Date()) continue;
+        }
+        ids.add(Number(row.staffId));
+      }
+    }
+    for (const id of ids) {
+      try {
+        await notifyTournament(id, tournament.id, title, tournament.name, {
+          idempotencyKey: ['competition', tournament.id, event, new Date(tournament.updatedAt).getTime(), id].join(':'),
+        });
+      } catch (err) { console.warn('Competition notification recipient:', err?.message || err); }
+    }
+  } catch (err) { console.warn('Competition notification:', err?.message || err); }
+}
+
 exports.updateTournament = async (req, res) => {
   try {
     const tournament = await Tournament.findByPk(req.params.id);
@@ -392,7 +426,9 @@ exports.updateTournament = async (req, res) => {
     });
     if (!inputDates.ok) return res.status(inputDates.status).json({ msg: inputDates.msg });
 
+    const changed = Boolean(tournament.changed());
     await tournament.save();
+    if (changed) await notifyCompetitionUpdate(tournament.id, 'Turneu i përditësuar', 'updated');
     res.json(serializeTournament(tournament));
   } catch (err) {
     console.error('updateTournament:', err);
@@ -752,6 +788,7 @@ exports.generateBracket = async (req, res) => {
       user: req.user,
       options: req.body || {},
     });
+    await notifyCompetitionUpdate(req.params.id, 'Shorti dhe kalendari i turneut', 'started');
     res.json({ msg: 'Bracket generated', ...result });
   } catch (err) {
     console.error('Generate bracket error:', err);
@@ -1179,6 +1216,7 @@ exports.startTournamentAndGenerateMatches = async (req, res) => {
       user: req.user,
       options: req.body || {},
     });
+    await notifyCompetitionUpdate(req.params.id, 'Shorti dhe kalendari i turneut', 'started');
     res.json(result);
   } catch (err) {
     console.error('Start tournament error:', err);
@@ -1340,6 +1378,7 @@ exports.transitionCompetition = async (req, res) => {
       user: req.user,
       lifecycle: req.body?.lifecycle || req.body?.status,
     });
+    await notifyCompetitionUpdate(tournament.id, 'Statusi i turneut ndryshoi', 'lifecycle-' + tournament.lifecycle);
     res.json(serializeTournament(tournament));
   } catch (err) {
     console.error('transitionCompetition:', err);
