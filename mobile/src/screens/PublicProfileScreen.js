@@ -192,6 +192,7 @@ export default function PublicProfileScreen({ route, navigation }) {
     const r = String(profile?.role || '').toLowerCase();
     return r === 'athlete';
   }, [profile?.role]);
+  const isCoach = ['coach', 'trajner'].includes(String(profile?.role || '').toLowerCase());
   const isClub = useMemo(() => String(profile?.role || '').toLowerCase() === 'club', [profile?.role]);
 
   useEffect(() => {
@@ -457,8 +458,8 @@ export default function PublicProfileScreen({ route, navigation }) {
             role === 'athlete'
               ? profileTournamentSummaryRequest(uid).catch(() => ({ data: { tournaments: [], totals: null } }))
               : Promise.resolve({ data: { tournaments: [], totals: null } }),
-            role === 'club'
-              ? clubTournamentEntriesRequest(clubId).catch(() => ({ data: { entries: [] } }))
+            ['club', 'coach', 'trajner'].includes(role)
+              ? clubTournamentEntriesRequest(uid).catch(() => ({ data: { entries: [] } }))
               : Promise.resolve({ data: { entries: [] } }),
             userGalleryRequest(uid).catch(() => ({ data: [] })),
             userVideosRequest(uid).catch(() => ({ data: [] })),
@@ -477,7 +478,7 @@ export default function PublicProfileScreen({ route, navigation }) {
           });
           sectionCache.current.set(`${uid}:tournaments`, Date.now());
           setClubTournamentEntries([]);
-        } else if (role === 'club') {
+        } else if (['club', 'coach', 'trajner'].includes(role)) {
           setClubTournamentEntries(Array.isArray(clubTournamentEntriesRes?.data?.entries) ? clubTournamentEntriesRes.data.entries : []);
         }
         if (role === 'club') {
@@ -527,15 +528,15 @@ export default function PublicProfileScreen({ route, navigation }) {
             tournaments: Array.isArray(tData.tournaments) ? tData.tournaments : [],
             totals: tData.totals || null,
           });
-        } else if (role === 'club') {
-          const res = await clubTournamentEntriesRequest(clubId).catch(() => ({ data: { entries: [] } }));
+        } else if (['club', 'coach', 'trajner'].includes(role)) {
+          const res = await clubTournamentEntriesRequest(uid).catch(() => ({ data: { entries: [] } }));
           if (gen !== requestGen.current) return;
           setClubTournamentEntries(Array.isArray(res?.data?.entries) ? res.data.entries : []);
         }
       }
       if (gen !== requestGen.current) return;
       sectionCache.current.set(cacheKey, Date.now());
-      setSectionsReady((prev) => ({ ...prev, [section]: true, ...(section === 'overview' ? { gallery: true, tournaments: ['athlete', 'club'].includes(role) ? true : prev.tournaments } : {}) }));
+      setSectionsReady((prev) => ({ ...prev, [section]: true, ...(section === 'overview' ? { gallery: true, tournaments: ['athlete', 'club', 'coach', 'trajner'].includes(role) ? true : prev.tournaments } : {}) }));
     } finally {
       done();
       if (gen === requestGen.current) setSectionLoading(false);
@@ -826,7 +827,7 @@ export default function PublicProfileScreen({ route, navigation }) {
       base.push({ key: 'tournaments', label: t('Turne') });
       base.push({ key: 'achievements', label: t('Arritje') });
     }
-    if (isClub) base.push({ key: 'tournaments', label: t('Turnet e klubit') });
+    if (isClub || isCoach) base.push({ key: 'tournaments', label: t('Turne') });
     base.push(
       { key: 'gallery', label: t('Galeria') },
       { key: 'videos', label: t('Videot') },
@@ -835,7 +836,7 @@ export default function PublicProfileScreen({ route, navigation }) {
     );
     if (isSelf) base.push({ key: 'sponsors', label: t('Sponsorë') });
     return base;
-  }, [isSelf, isAthlete, isClub, t]);
+  }, [isSelf, isAthlete, isClub, isCoach, t]);
 
   const onOpenInsights = useCallback(() => {
     const parent = navigation.getParent?.();
@@ -1177,7 +1178,7 @@ export default function PublicProfileScreen({ route, navigation }) {
                   onPressTournament={(tournamentId) => openTournamentDetail(navigation, tournamentId)}
                 />
               ) : null}
-              {tabReady && profileTab === 'tournaments' && isClub ? (
+              {tabReady && profileTab === 'tournaments' && (isClub || isCoach) ? (
                 <View style={styles.sectionCard}>
                   <Text style={[styles.sectionTitle, { color: theme.text }]}>{t('Statistikat e turneve të klubit')}</Text>
                   {clubTournamentEntries.length ? clubTournamentEntries.map((entry) => (
