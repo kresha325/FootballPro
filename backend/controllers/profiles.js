@@ -18,6 +18,24 @@ const sequelize = require('../config/database');
 const { parseClubJoinedYear, syncCurrentClubCareer, buildCareerHistoryFromTransfers, isAutoCareerHistory, applyCurrentClubJoinedYear } = require('../utils/currentClubCareer');
 const { loadRecentMatchesForUser } = require('../utils/userRecentMatches');
 
+async function loadRosterAssignments(userId, role) {
+  if (role !== 'athlete') return [];
+  const rows = await ClubMember.findAll({
+    where: { athleteId: userId, status: 'approved', leftAt: null,
+      [Op.or]: [{ joinedAt: null }, { joinedAt: { [Op.lte]: new Date() } }] },
+    attributes: ['clubId', 'teamType', 'competitionCategory', 'squadGroup'],
+    order: [['clubId', 'ASC'], ['teamType', 'ASC']],
+    raw: true,
+  });
+  return rows.map(row => ({
+    clubId: row.clubId,
+    teamType: row.teamType,
+    competitionCategory: row.competitionCategory,
+    squadGroup: row.squadGroup,
+    label: [String(row.competitionCategory || row.teamType || '').toUpperCase().replace('FIRST_TEAM', 'SENIOR'), row.squadGroup].filter(Boolean).join(' – '),
+  }));
+}
+
 /** Prefer full transfer-derived club timeline over a single auto current-club row. */
 async function resolveCareerHistoryForProfile(userId, role, existingCareer, clubJoinedYear = null) {
   if (String(role || '').toLowerCase() !== 'athlete') return existingCareer;
@@ -600,6 +618,7 @@ exports.getProfile = async (req, res) => {
       })(),
       age,
       ageGroup,
+      rosterAssignments: await loadRosterAssignments(userId, role),
       role,
       foundedYear: ligaFoundedYear || plainProfile.foundedYear || null,
       followers: followersCount,
@@ -804,6 +823,7 @@ exports.getPublicProfileCv = async (req, res) => {
       gender: user.gender || null,
       age,
       ageGroup,
+      rosterAssignments: await loadRosterAssignments(userId, role),
       foundedYear: ligaFoundedYear || plainProfile.foundedYear || null,
       bio: plainProfile.bio || '',
       careerHistory: plainProfile.careerHistory || '',

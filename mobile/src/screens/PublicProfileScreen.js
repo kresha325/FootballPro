@@ -990,9 +990,9 @@ export default function PublicProfileScreen({ route, navigation }) {
                     {t('Themeluar {year}').replace('{year}', profile.foundingYear || getFoundingYear(profile))}
                   </ProfileChip>
                 ) : null
-              ) : profile.age != null && profile.ageGroup ? (
+              ) : profile.age != null ? (
                 <ProfileChip theme={theme} accent={themeAccent} icon="calendar-outline">
-                  {t('{age} years old ({group})').replace('{age}', profile.age).replace('{group}', profile.ageGroup)}
+                  {t('{age} years old').replace('{age}', profile.age)}
                 </ProfileChip>
               ) : null}
               {profile.position && !isOrgProfileRole(profile.role) ? (
@@ -1013,6 +1013,9 @@ export default function PublicProfileScreen({ route, navigation }) {
                   {profile.club}
                 </ProfileChip>
               ) : null}
+              {profile.role === 'athlete' && [...new Set((profile.rosterAssignments || []).filter(a => Number(a.clubId) === Number(profile.clubId)).map(a => a.label).filter(Boolean))].map(label => (
+                <ProfileChip key={label} theme={theme} accent={themeAccent} icon="football-outline">{label}</ProfileChip>
+              ))}
               {stats.jerseyNumber != null &&
               String(stats.jerseyNumber) !== '' &&
               !isOrgProfileRole(profile.role) ? (
