@@ -24,6 +24,7 @@ import {
   submitClubRosterRequest,
   updateMyProfileRequest,
 } from '../api/client';
+import AcademyScheduleEditor from '../components/editProfile/AcademyScheduleEditor';
 import AiBioButton from '../components/AiBioButton';
 import { useAuth } from '../context/AuthContext';
 import { useLocale } from '../context/LocaleContext';
@@ -799,6 +800,7 @@ export default function EditProfileScreen({ navigation }) {
         </>
       )}
 
+      {editRole === 'club' && <AcademyScheduleEditor />}
       {editRole === 'club' && (
         <>
           {labelFor('Club Name')}
