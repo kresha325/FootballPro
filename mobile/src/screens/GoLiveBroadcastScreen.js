@@ -1,3 +1,4 @@
+import { useLocale } from '../context/LocaleContext';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Alert, StyleSheet, Text, TouchableOpacity, View } from '../theme/nativeComponents';
 import { WebView } from 'react-native-webview';
@@ -9,6 +10,7 @@ import NativeGoLiveBroadcaster from '../livekit/NativeGoLiveBroadcaster';
 import { endStreamRequest } from '../api/client';
 
 export default function GoLiveBroadcastScreen({ route, navigation }) {
+  const { t } = useLocale();
   const { streamId, title = '', description = '', confirmed = false } = route.params || {};
   const { token } = useAuth();
   const [mode, setMode] = useState(() => (ensureLiveKitNative() ? 'native' : 'web'));
@@ -96,7 +98,7 @@ export default function GoLiveBroadcastScreen({ route, navigation }) {
       <View style={styles.centered}>
         <Text style={styles.error}>Mungon stream id.</Text>
         <TouchableOpacity style={styles.btn} onPress={() => navigation.goBack()}>
-          <Text style={styles.btnText}>Kthehu</Text>
+          <Text style={styles.btnText}>{t("Kthehu")}</Text>
         </TouchableOpacity>
       </View>
     );
@@ -125,7 +127,7 @@ export default function GoLiveBroadcastScreen({ route, navigation }) {
           Vendos WEB_APP_URL në app.json (frontend, p.sh. https://xtalenti.com).
         </Text>
         <TouchableOpacity style={styles.btn} onPress={() => navigation.goBack()}>
-          <Text style={styles.btnText}>Kthehu</Text>
+          <Text style={styles.btnText}>{t("Kthehu")}</Text>
         </TouchableOpacity>
       </View>
     );
