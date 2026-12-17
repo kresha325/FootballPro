@@ -6,7 +6,7 @@ const EditBusinessProfile = ({ user, onSave, loading, errors }) => {
   const { t } = useLocale();
   const [form, setForm] = useState({
     industry: user.stats?.industry || '',
-    founded: user.stats?.founded || '',
+    founded: user.founded ?? user.stats?.founded ?? '',
     companySize: user.stats?.companySize || '',
     revenue: user.stats?.revenue || '',
     employees: user.stats?.employees || '',
@@ -38,17 +38,23 @@ const EditBusinessProfile = ({ user, onSave, loading, errors }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     const contact = {
+      ...(user.contact || {}),
       phone: form.phone,
       instagram: form.instagram,
       twitter: form.twitter,
       facebook: form.facebook,
     };
     const formData = new FormData();
+    const stats = {};
+    const statKeys = ['industry', 'companySize', 'revenue', 'employees', 'partnerships', 'countries'];
     Object.entries(form).forEach(([key, value]) => {
-      if (!['phone','instagram','twitter','facebook'].includes(key)) {
+      if (statKeys.includes(key)) {
+        stats[key] = value;
+      } else if (!['phone','instagram','twitter','facebook'].includes(key)) {
         formData.append(key, value);
       }
     });
+    formData.append('stats', JSON.stringify(stats));
     formData.append('contact', JSON.stringify(contact));
     if (profilePhoto) {
       formData.append('profilePhoto', profilePhoto);
