@@ -353,6 +353,35 @@ async function getClubTournamentEntries(req, res) {
   try {
     const clubId = Number(req.params.clubId);
     if (!Number.isInteger(clubId) || clubId <= 0) return res.status(400).json({ msg: 'Klubi është i pavlefshëm.' });
+    const target = await db.User.findByPk(clubId, { attributes: ['id','role','bannedAt','deletedAt'] });
+    if (!target || target.bannedAt || target.deletedAt) return res.status(404).json({ msg: 'Profili nuk u gjet.' });
+    if (target.role === 'coach') {
+      const assignments = await ClubStaff.findAll({ where: { staffId: clubId, status: 'active', leftAt: null },
+        include: [{ model: db.User, as: 'club', required: true, attributes: ['id'], where: { role: 'club', bannedAt: null, deletedAt: null } }] });
+      const entries = [];
+      for (const assignment of assignments) {
+        const expiry = String(assignment.contractUntil || '').trim();
+        if (expiry && expiry.toLowerCase() !== 'vazhdon') {
+          const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(expiry) ? expiry + 'T23:59:59.999Z' : expiry);
+          if (!Number.isFinite(date.getTime()) || date < new Date()) continue;
+        }
+        const category = assignment.teamType === 'first_team' ? 'senior' : assignment.teamType;
+        if (!/^(senior|u(9|11|13|15|17|19|21|23))$/.test(category)) continue;
+        const rows = await db.TournamentParticipant.findAll({
+          where: { userId: assignment.clubId, status: 'accepted' },
+          include: [{ model: db.Tournament, required: true, where: { category }, attributes: ['id','name','season','category','status'] }],
+        });
+        for (const row of rows) {
+          const id = 'coach-' + row.id;
+          if (entries.some(entry => entry.id === id)) continue;
+          entries.push({ id, tournamentId: row.tournamentId, clubUserId: assignment.clubId, Tournament: row.Tournament,
+            groupName: row.groupName, points: row.points, wins: row.wins, goalsFor: row.goalsFor,
+            played: Number(row.wins || 0) + Number(row.draws || 0) + Number(row.losses || 0) });
+        }
+      }
+      return res.json({ entries });
+    }
+    if (target.role !== 'club') return res.json({ entries: [] });
     const privateDetails = req.user && (req.user.role === 'admin' || Number(req.user.id) === clubId);
     const entries = await db.TournamentClubEntry.findAll({
       where: { clubUserId: clubId, claimStatus: 'linked' },
@@ -362,7 +391,18 @@ async function getClubTournamentEntries(req, res) {
       ],
       order: [['updatedAt', 'DESC']],
     });
-    return res.json({ entries });
+    const participants = await db.TournamentParticipant.findAll({
+      where: { userId: clubId, status: 'accepted' },
+      include: [{ model: db.Tournament, attributes: ['id', 'name', 'season', 'category', 'status'], required: true }],
+    });
+    const linkedIds = new Set(entries.map(entry => Number(entry.tournamentId)));
+    const additional = participants.filter(row => !linkedIds.has(Number(row.tournamentId))).map(row => ({
+      id: 'participant-' + row.id, tournamentId: row.tournamentId, clubUserId: clubId,
+      Tournament: row.Tournament, groupName: row.groupName, points: row.points,
+      wins: row.wins, draws: row.draws, losses: row.losses, goalsFor: row.goalsFor,
+      goalsAgainst: row.goalsAgainst, played: Number(row.wins || 0) + Number(row.draws || 0) + Number(row.losses || 0),
+    }));
+    return res.json({ entries: [...entries, ...additional] });
   } catch (err) {
     console.error('getClubTournamentEntries:', err);
     return res.status(500).json({ msg: 'Statistikat e turneve nuk mund të ngarkoheshin.' });

@@ -3,6 +3,8 @@
 const logger = require('./logger');
 
 const { Op } = require('sequelize');
+const ClubStaff = require('../models/ClubStaff');
+const User = require('../models/User');
 const TournamentSquadMember = require('../models/TournamentSquadMember');
 const { TournamentParticipant } = require('../models/Tournament');
 const { notify } = require('../services/notifications/service');
@@ -45,6 +47,28 @@ async function notifyMatchParticipants(match, tournament, opts = {}) {
     }
   } catch (err) {
     logger.warn('notifyMatchParticipants squad:', err?.message || err);
+  }
+
+  try {
+    const category = String(tournament?.category || '').trim().toLowerCase();
+    const teamType = /^u(9|11|13|15|17|19|21|23)$/.test(category) ? category : category === 'senior' ? 'first_team' : null;
+    if (teamType) {
+      const assignments = await ClubStaff.findAll({
+        where: { clubId: { [Op.in]: allowedSideIds }, status: 'active', leftAt: null, teamType },
+        include: [{ model: User, as: 'staff', required: true, attributes: ['id'], where: { role: 'coach', bannedAt: null, deletedAt: null } }],
+      });
+      for (const assignment of assignments) {
+        const expiry = String(assignment.contractUntil || '').trim();
+        if (expiry && expiry.toLowerCase() !== 'vazhdon') {
+          const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(expiry) ? expiry + 'T23:59:59.999Z' : expiry);
+          if (!Number.isFinite(date.getTime()) || date < new Date()) continue;
+        }
+        const id = Number(assignment.staffId);
+        if (Number.isInteger(id) && id > 0) recipientIds.add(id);
+      }
+    }
+  } catch (err) {
+    logger.warn('notifyMatchParticipants coaches:', err?.message || err);
   }
 
   let notified = 0;
