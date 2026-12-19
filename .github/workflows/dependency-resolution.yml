@@ -1,0 +1,33 @@
+name: Dependency resolution preview
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/dependency-resolution.yml'
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Resolve compatible security updates
+        run: |
+          npm audit fix --package-lock-only --ignore-scripts --audit-level=high || true
+          git diff -- package.json package-lock.json
+      - name: Verify resolved dependency tree
+        run: npm ci
+      - name: Audit resolved dependencies
+        run: npm audit --omit=dev --audit-level=high
+      - name: Regression tests
+        if: ${{ !cancelled() }}
+        run: npm test
+        env:
+          NODE_ENV: test
+          JWT_SECRET: ci-test-jwt-secret
